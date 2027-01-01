@@ -34,7 +34,7 @@ He has 8+ years in U.S. healthcare RCM and billing systems (since 2018) and 12+ 
 - [Contact page](https://aftabshaukat.me/contact.html): the route for all inquiries
 
 ## Notes
-- ROOT is his current company. Earlier employers and ventures are separate organizations.
+- ROOT is his current company. It launched in September 2026. Earlier employers and ventures are separate organizations.
 - Research data on this site is synthetic. No client results are published.
 
 ## Questions and answers
@@ -72,7 +72,7 @@ An API exchanges structured data directly between systems. Robotic process autom
 Stage: Live / Scaling
 Problem: Independent practices often cannot see where a claim is stuck, who owns it, or whether a denial was worked. Reports describe the backlog without assigning it.
 Approach: ROOT works inside the practice’s existing EHR and clearinghouse. Every exception gets a named owner, a reason and a due date, and collected cash is reconciled against open work. DIRT is the intelligence layer built into that service.
-Status: Live and operating. I founded ROOT and lead client solutions and service delivery. No client results are published here.
+Status: Live since September 2026. I founded ROOT and lead client solutions and service delivery. No client results are published here.
 Links: https://rootrcm.com/en, https://rootrcm.com/en/company#person-aftab, https://rootrcm.com/en/technology
 
 ### Governance-First Clean-Room RCM Reference
@@ -125,8 +125,8 @@ Status: Experimental public repository. It is research and not a product.
 Links: https://github.com/aashaukatc/-Ananas
 
 ## Career
-- Now: Founder, ROOT. Client solutions, operational architecture and service delivery.
-- 2023 – 2026: Medlink Communications. Lead RCM Specialist, then RCM Solutions Architect and Process Optimization Manager.
+- Sep 2026 – Now: Founder, ROOT. Launched in September 2026. Client solutions, operational architecture and service delivery.
+- 2023 – Sep 2026: Medlink Communications. Lead RCM Specialist, then RCM Solutions Architect and Process Optimization Manager.
 - 2020 – 2023: Medco Dynamics. Senior Business Analyst: requirements, workflow design and user acceptance testing.
 - 2021 – 2023: Physician’s Choice, Inc.. Revenue Cycle and Credentialing Specialist.
 - 2019 – 2023: Quantum Medical Billing & IT Technologies. Founder and Director, Strategic Operations. A separate, earlier venture.
