@@ -4,7 +4,7 @@
 
 Healthcare operations, data, and systems—made executable.
 
-Muhammad Aftab Shaukat is presented first as a senior healthcare RCM and operations leader, then as a solutions architect, business analyst, revenue-intelligence practitioner, and systems builder.
+Muhammad Aftab Shaukat is presented as Founder of ROOT, senior healthcare RCM and operations leader, and solutions architect, business analyst, revenue-intelligence practitioner, and systems builder.
 
 ## Evidence hierarchy
 
