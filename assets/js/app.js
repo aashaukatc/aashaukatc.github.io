@@ -29,6 +29,8 @@
   const apply = (tier) => {
     filters.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === tier)));
     items.forEach((el) => { el.hidden = tier !== "all" && el.dataset.tier !== tier; });
+    const grid = $(".bento");
+    if (grid) grid.dataset.n = items.filter((el) => !el.hidden).length;
     const live = $("[data-count]");
     if (live) live.textContent = `${items.filter((el) => !el.hidden).length} shown`;
   };
@@ -55,62 +57,73 @@
     dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
   }
 
-  $$("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
-    const was = b.textContent;
-    try { await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).innerText.trim()); b.textContent = "Copied"; }
-    catch { b.textContent = "Select the text and copy it"; }
-    setTimeout(() => { b.textContent = was; }, 2200);
-  }));
   $("[data-print]")?.addEventListener("click", () => window.print());
 
+  // Brief builder: the visitor picks a track, sees the finished brief, then chooses how to send it.
   const form = $("[data-inquiry]");
   if (form) {
+    const INBOX = "info@rootrcm.com";
     const status = $("[data-status]");
     const lane = () => form.elements.lane.value;
-    const syncLane = () => $$("[data-lane]").forEach((el) => { el.hidden = el.dataset.lane !== lane(); });
+    const value = (n) => form.elements[n].value.trim();
+    const groups = $$("[data-lane]", form);
     const wanted = new URLSearchParams(location.search).get("for");
-    const pick = $$("input[name=lane]", form).find((r) => r.value === wanted);
+    const track = { enterprise: "audit", partner: "venture" }[wanted] || wanted;
+    const pick = $$("input[name=lane]", form).find((r) => r.value === track);
     if (pick) pick.checked = true;
-    syncLane();
-    form.addEventListener("change", syncLane);
     const compose = () => {
-      const v = (n) => form.elements[n].value.trim();
       const topic = $("input[name=lane]:checked", form).dataset.topic;
+      const facts = $$("[data-label]", groups.find((g) => g.dataset.lane === lane()))
+        .filter((f) => f.value.trim()).map((f) => `${f.dataset.label}: ${f.value.trim()}`);
       return {
         topic,
-        subject: `[aftabshaukat.me] ${topic}: ${v("organization") || v("name")}`,
-        text: `Attention: Muhammad Aftab Shaukat\n\nTopic: ${topic}\nName: ${v("name")}\nEmail: ${v("email")}\nOrganization: ${v("organization") || "Not given"}\n\n${v("message")}`,
+        subject: `[aftabshaukat.me] ${topic}: ${value("organization") || value("name") || "New brief"}`,
+        text: [`Attention: Muhammad Aftab Shaukat`, `Track: ${topic}`, ...facts, "",
+          `From: ${value("name") || "(your name)"}${value("organization") ? `, ${value("organization")}` : ""}`,
+          `Email: ${value("email") || "(your email)"}`, "", value("message") || "(what is happening and what should change)"].join("\n"),
       };
     };
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
+    const refresh = () => {
+      groups.forEach((g) => { g.hidden = g.dataset.lane !== lane(); });
+      $("[data-preview]").textContent = compose().text;
+    };
+    refresh();
+    form.addEventListener("input", refresh);
+    form.addEventListener("change", refresh);
+    const copy = async () => {
+      const m = compose();
+      try { await navigator.clipboard.writeText(`${m.subject}\n\n${m.text}`); return true; } catch { return false; }
+    };
+    const send = async () => {
+      if (!form.reportValidity()) return;
       const m = compose();
       const endpoint = window.PORTFOLIO_CONTACT_ENDPOINT; // optional, see docs/contact-backend.md
       if (endpoint) {
         status.textContent = "Sending…";
         try {
           const r = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ name: form.elements.name.value, email: form.elements.email.value, service: m.topic, message: `Organization: ${form.elements.organization.value.trim() || "Not given"}\n\n${form.elements.message.value}` }) });
+            body: JSON.stringify({ name: value("name"), email: value("email"), service: m.topic, message: m.text }) });
           if (!r.ok) throw new Error(String(r.status));
-          form.reset(); syncLane();
-          status.textContent = "Inquiry sent.";
-          return;
-        } catch { status.textContent = "Sending failed. Use Copy inquiry, then paste it into an email to info@rootrcm.com."; return; }
+          form.reset(); refresh();
+          status.textContent = "Brief sent.";
+        } catch { status.textContent = `Sending failed. Copy the brief and email it to ${INBOX}.`; }
+        return;
       }
-      location.href = `mailto:info@rootrcm.com?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.text)}`;
-      status.textContent = "Your email app should open with the inquiry filled in. Press Send there. If nothing opened, use Copy inquiry and email info@rootrcm.com.";
-    });
+      location.href = `mailto:${INBOX}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.text)}`;
+      status.textContent = `Your email app should open with the brief filled in. Press Send there. If nothing opened, copy the brief and email it to ${INBOX}.`;
+    };
+    form.addEventListener("submit", (e) => { e.preventDefault(); send(); });
+    $("[data-send]").addEventListener("click", send);
     $("[data-copy-inquiry]").addEventListener("click", async () => {
       if (!form.reportValidity()) return;
-      const m = compose();
-      try { await navigator.clipboard.writeText(`${m.subject}\n\n${m.text}`); status.textContent = "Inquiry copied. Paste it into an email to info@rootrcm.com."; }
-      catch { status.textContent = "Your browser blocked copying. Use Open email draft."; }
+      status.textContent = await copy() ? `Brief copied. Paste it into an email to ${INBOX} or a LinkedIn message.` : "Your browser blocked copying. Select the brief above and copy it.";
+    });
+    $("[data-linkedin]").addEventListener("click", (e) => {
+      if (!form.reportValidity()) return;
+      const url = e.currentTarget.dataset.linkedin;
+      const copied = copy();
+      window.open(url, "_blank", "noopener");
+      copied.then((ok) => { status.textContent = ok ? "Brief copied. Paste it into a LinkedIn message." : "Copy the brief above and paste it into a LinkedIn message."; });
     });
   }
-
-  const rv = $$(".rv");
-  if (rv.length && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" });
-    rv.forEach((el) => io.observe(el));
-  } else rv.forEach((el) => el.classList.add("in"));
 })();
