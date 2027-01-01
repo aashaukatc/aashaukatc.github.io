@@ -1,33 +1,20 @@
-# Public Brand System
+# Public brand system
 
-## Positioning
-
-Healthcare operations, data, and systems—made executable.
-
-Muhammad Aftab Shaukat is presented as Founder of ROOT, senior healthcare RCM and operations leader, and solutions architect, business analyst, revenue-intelligence practitioner, and systems builder.
-
-## Evidence hierarchy
-
-1. Verified healthcare operating experience and scale.
-2. Selected healthcare data, analytics, implementation, and research work.
-3. Broader ventures demonstrating transferable systems practice.
+**Positioning:** Founder of ROOT | Healthcare Revenue Cycle Operations | Solutions Architecture, Data & AI
 
 ## Voice
 
-Direct, specific, evidence-aware, practical, and mature. Avoid inflated authority, internal planning language, generic AI claims, and vague founder language.
+Direct, specific and evidence-aware. Use plain words. State the limits next to the claim.
 
 ## Visual system
 
-- Background: true white.
-- Text: high-contrast navy.
-- Primary action: cobalt blue.
-- Evidence accent: burnt orange.
-- Display type: editorial serif.
-- Body and controls: high-legibility sans serif.
-- Structure: open sections, fine rules, restrained motion, minimal card use.
+- Canvas `#09090B`, surfaces `#111318` and `#161922`, text `#F4F4F5` and `#A1A1AA`.
+- Status colors: emerald `#10B981` for live, amber `#F59E0B` for in build, blue `#3B82F6` for research. Use them for status only.
+- Plus Jakarta Sans for headings and text. JetBrains Mono for status, dates and data labels.
+- Dark theme by default, with a light theme option.
 
 ## Boundaries
 
-- No PHI, private client identifiers, credentials, or confidential operational artifacts.
-- No placeholder copy, internal status, speculative roadmap, or completion percentage.
-- No unverified certification, compliance, publication, indexing, or outcome claims.
+- No patient data, client identifiers, credentials or confidential material.
+- No unverified certification, outcome, compliance or publication claims.
+- ROOT, earlier employers and other ventures are separate organizations.

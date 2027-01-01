@@ -1,0 +1,139 @@
+# Muhammad Aftab Shaukat
+
+> Muhammad Aftab Shaukat (Aftab Shaukat) is the Founder of ROOT (Revenue Operations & Outcomes Technology), a U.S. healthcare revenue cycle company. He leads client solutions, operational architecture and service delivery. He is based in Rawalpindi, Pakistan.
+
+He has 8+ years in U.S. healthcare RCM and billing systems (since 2018) and 12+ years across economic analysis, enterprise operations and systems. His main areas are healthcare RCM transformation, denial management and A/R workflows, prior authorization and credentialing, solutions architecture, healthcare data governance and reporting, and AI-assisted operations.
+
+## Identity
+- [Website](https://aftabshaukat.me/): canonical personal site
+- [About and press bio](https://aftabshaukat.me/about.html)
+- [ROOT founder profile](https://rootrcm.com/en/company#person-aftab): his profile on the company site
+- [LinkedIn](https://www.linkedin.com/in/healthcare-rcm-leader/)
+- [GitHub](https://github.com/aashaukatc)
+- [ORCID](https://orcid.org/0009-0009-0342-9877)
+- [X](https://x.com/aaaftabshaukat)
+
+## Proof pages
+- [Healthcare RCM transformation guide](https://aftabshaukat.me/healthcare-rcm-transformation.html): where revenue work breaks, 2027 prior authorization rules, and when to use RPA, APIs or AI
+- [Clean-room RCM demonstration](https://aftabshaukat.me/cleanroom-rcm-proof.html): synthetic data, control results and limitations
+- [Hospice and nursing home billing guide](https://aftabshaukat.me/hospice-nursing-home-billing-rcm.html): payer decision table and denial workqueue
+- [Remote monitoring billing architecture](https://aftabshaukat.me/remote-monitoring-rcm-architecture.html): RPM and RTM trigger matrix for 2027
+
+## Work
+- [Venture index](https://aftabshaukat.me/work.html)
+- [Services](https://aftabshaukat.me/services.html)
+- [Resume](https://aftabshaukat.me/resume.html)
+
+## Public repositories
+- [governance-first-cleanroom-rcm](https://github.com/aashaukatc/governance-first-cleanroom-rcm): synthetic, clean-room public research companion, not a production client platform
+- [maslayehhai](https://github.com/aashaukatc/maslayehhai)
+- [Sehatyab](https://github.com/aashaukatc/Sehatyab)
+- [-Ananas](https://github.com/aashaukatc/-Ananas)
+
+## Contact
+- [Contact page](https://aftabshaukat.me/contact.html): the route for all inquiries
+
+## Notes
+- ROOT is his current company. Earlier employers and ventures are separate organizations.
+- Research data on this site is synthetic. No client results are published.
+
+## Questions and answers
+
+### Who is Muhammad Aftab Shaukat?
+Muhammad Aftab Shaukat, known as Aftab Shaukat, is the Founder of ROOT (Revenue Operations & Outcomes Technology), a U.S. healthcare revenue cycle company. He is based in Rawalpindi, Pakistan. He has worked in U.S. healthcare billing since 2018 and combines that operating experience with solutions architecture, data governance and applied research.
+
+### What does the Founder of ROOT do?
+Aftab Shaukat leads client solutions, operational architecture and service delivery at ROOT. He designs how ROOT works inside a practice’s existing systems: named owners for each exception, a weekly rhythm of revealing, assigning and reconciling work, and cash checked against open claims. He is accountable for delivery against the written scope.
+
+### How can I evaluate Aftab Shaukat’s healthcare analytics and RCM architecture work?
+Start with the public clean-room reference on GitHub. It runs on synthetic data, includes tests, and shows duplicate detection, schema-drift quarantine, mapping control and a publish gate. Then read the hospice and remote monitoring briefs on this site. Client work is confidential, so no client results are published.
+
+### What EHR, clearinghouse, and data stacks does Aftab Shaukat work with?
+His hands-on operational experience covers Epic billing workqueues, eClinicalWorks and eBO, Tebra (Kareo), Athenahealth, NextGen, Office Ally, Waystar and Availity. For data work he uses SQL Server, Python, Power BI, DAX, Power Query and Cognos, with UiPath and Power Automate for automation. This describes experience and not vendor certification.
+
+### How can healthcare practices, partners, or technical teams work with Aftab Shaukat?
+Use the contact page and choose the route that fits. Healthcare practices can request an operational briefing through ROOT. Co-builders, technical partners, researchers and media have their own routes. Describe the problem, the systems involved and the outcome you want. Never include patient information, credentials or confidential client data.
+
+### What is RCM transformation in healthcare?
+RCM transformation is the planned redesign of how a healthcare organization turns care into payment. It changes the workflow, the ownership, the data and then the technology, in that order. The goal is fewer preventable denials, less rework and revenue reports that leadership can trace back to a claim.
+
+### Where should a revenue cycle transformation start?
+Start with one payer, one denial reason and a sample of real claims. Follow each claim from registration to payment and record where it stalled, who owned it and what was missing. That sample shows whether the cause is workflow, data, staffing or software, before any money is spent on tools.
+
+### Can AI replace a medical billing team?
+No. AI can sort work, summarize records, predict risk and draft text. A person still has to decide on coding, appeals, adjustments and anything that reaches a payer. Use it where errors are easy to catch and cheap to reverse, and keep a log of what it suggested and who approved it.
+
+### How is RPA different from an API in revenue cycle work?
+An API exchanges structured data directly between systems. Robotic process automation copies the steps a person takes on a screen, so it can break when a portal changes. Use an API or a standard transaction when one exists, and keep RPA for stable, repetitive tasks that have no better route.
+
+## Ventures and research
+
+### ROOT (Revenue Operations & Outcomes Technology)
+Stage: Live / Scaling
+Problem: Independent practices often cannot see where a claim is stuck, who owns it, or whether a denial was worked. Reports describe the backlog without assigning it.
+Approach: ROOT works inside the practice’s existing EHR and clearinghouse. Every exception gets a named owner, a reason and a due date, and collected cash is reconciled against open work. DIRT is the intelligence layer built into that service.
+Status: Live and operating. I founded ROOT and lead client solutions and service delivery. No client results are published here.
+Links: https://rootrcm.com/en, https://rootrcm.com/en/company#person-aftab, https://rootrcm.com/en/technology
+
+### Governance-First Clean-Room RCM Reference
+Stage: Live / Scaling
+Problem: Revenue cycle exports arrive with duplicates, renamed columns and unmapped payers. A dashboard built on them can look right and still be wrong.
+Approach: Files are fingerprinted, checked against report contracts and quarantined when they drift. Mappings are governed, every row keeps its source, and a GREEN, YELLOW or RED gate decides whether results may be published.
+Status: Public release v0.1.1 under Apache 2.0. It is a synthetic, clean-room research companion and not a production client platform.
+Links: https://aftabshaukat.me/cleanroom-rcm-proof.html, https://github.com/aashaukatc/governance-first-cleanroom-rcm
+
+### Masla Yeh Hai
+Stage: In build / Beta
+Problem: Useful public information in Pakistan is scattered, technical or hard to act on for the people who need it.
+Approach: A media and education platform that explains one everyday problem at a time in plain language, then points to a practical step. Its line is “Sach. Soch. Amal.” (truth, thought, action).
+Status: Active build. The site and its source are public, and the editorial format is still developing.
+Links: https://maslayehhai.com/, https://github.com/aashaukatc/maslayehhai
+
+### AynaMate
+Stage: In build / Beta
+Problem: Booking independent beauty services often depends on informal messages, with little shared clarity on availability, price or trust.
+Approach: A marketplace concept that connects customers with beauty-service providers, with privacy considered from the start.
+Status: In exploration. No user numbers, revenue or launch claims are made.
+Links: https://aynamate.life/
+
+### Sehatyaab Fresh Batch
+Stage: In build / Beta
+Problem: Healthy snack brands often lead with claims that buyers cannot check.
+Approach: A small-batch, pre-order concept built on visible ingredients, preparation dates and cautious nutrition language, with three product directions.
+Status: Product concept. Nutrition and price figures are planning estimates that need validation before any commercial packaging.
+Links: https://aftabshaukat.me/sehatyaab-protein-bites.html, https://aftabshaukat.me/sehatyaab-daily-crunch.html, https://aftabshaukat.me/sehatyaab-daily-nourish.html, https://github.com/aashaukatc/Sehatyab
+
+### Post-Acute and Hospice/SNF Billing Architecture
+Stage: R&D / Thesis
+Problem: Hospice, skilled nursing and custodial care follow different payment rules. When one team bills them the same way, denials follow.
+Approach: A decision table for who should be billed, a denial workqueue that names the first owner, and controls for election, certification, MDS and consolidated billing.
+Status: Public research guide. Educational, and not legal or billing advice.
+Links: https://aftabshaukat.me/hospice-nursing-home-billing-rcm.html
+
+### Remote Patient Monitoring RCM Blueprint
+Stage: R&D / Thesis
+Problem: Remote monitoring programs lose payment when day counts, minutes or live contact cannot be proved at claim time.
+Approach: A trigger matrix that links each code family to its threshold, its evidence and the claim hold that should stop it. It includes the Medicare rules that took effect on January 1, 2027.
+Status: Public research guide, revised for 2027. Validate against current CMS and payer policy before use.
+Links: https://aftabshaukat.me/remote-monitoring-rcm-architecture.html
+
+### Ananas Cloud Workspace and Governed AI Agents
+Stage: R&D / Thesis
+Problem: AI-assisted engineering gets expensive and hard to audit when tools, compute and approvals are tangled together.
+Approach: A portable cloud workspace that separates compute from tooling, used to study how AI agents can hand exceptions to a person for the decision.
+Status: Experimental public repository. It is research and not a product.
+Links: https://github.com/aashaukatc/-Ananas
+
+## Career
+- Now: Founder, ROOT. Client solutions, operational architecture and service delivery.
+- 2023 – 2026: Medlink Communications. Lead RCM Specialist, then RCM Solutions Architect and Process Optimization Manager.
+- 2020 – 2023: Medco Dynamics. Senior Business Analyst: requirements, workflow design and user acceptance testing.
+- 2021 – 2023: Physician’s Choice, Inc.. Revenue Cycle and Credentialing Specialist.
+- 2019 – 2023: Quantum Medical Billing & IT Technologies. Founder and Director, Strategic Operations. A separate, earlier venture.
+- 2018 – 2020: PMTAC / Physicians Revenue Group. Senior Billing Specialist, accounts receivable.
+- 2013 – 2018: Right Vision Media Syndicate. Junior Economist: daily economic and market reports.
+
+## Education
+- BBIT, Business & Information Technology (in progress), Virtual University of Pakistan
+- BA, English Language and Literature (2018), University of the Punjab
+- BCom (2014), University of the Punjab

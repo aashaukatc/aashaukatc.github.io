@@ -1,0 +1,43 @@
+name: IndexNow
+
+# Runs after GitHub Pages publishes. It checks the live files, then tells
+# IndexNow (Bing, Edge, DuckDuckGo and others) which pages to revisit.
+on:
+  workflow_run:
+    workflows: ["pages build and deployment", "pages-build-deployment"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SITE: https://aftabshaukat.me
+      KEY: cc071637bd0f3c4821558ae62a405c1d
+    steps:
+      - name: Check live pages
+        continue-on-error: true
+        run: |
+          curl -fsS --retry 5 --retry-delay 10 --retry-all-errors "$SITE/sitemap.xml" -o sitemap.xml
+          grep -o '<loc>[^<]*' sitemap.xml | sed 's/<loc>//' > urls.txt
+          fail=0
+          for u in $(cat urls.txt) "$SITE/robots.txt" "$SITE/llms.txt" "$SITE/$KEY.txt" "$SITE/assets/css/styles.css" "$SITE/assets/images/og-aftab-shaukat.png"; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$u")
+            echo "$code $u"
+            [ "$code" = 200 ] || fail=1
+          done
+          exit $fail
+      - name: Submit to IndexNow
+        continue-on-error: true
+        run: |
+          [ "$(curl -fsS "$SITE/$KEY.txt")" = "$KEY" ] || { echo "Key file is not live yet"; exit 1; }
+          jq -Rn --arg key "$KEY" --arg site "$SITE" '{host: ($site | sub("https://"; "")), key: $key, keyLocation: ($site + "/" + $key + ".txt"), urlList: [inputs]}' urls.txt > body.json
+          code=$(curl -s -o reply.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' --data @body.json)
+          echo "IndexNow replied $code for $(wc -l < urls.txt) pages"
+          cat reply.txt
+          [ "$code" = 200 ] || [ "$code" = 202 ]

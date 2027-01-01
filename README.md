@@ -1,47 +1,35 @@
-# AftabShaukat.me — professional portfolio
+# aftabshaukat.me
 
-Canonical professional website for **Muhammad Aftab Shaukat**. Founder of ROOT · Healthcare RCM · Operations · Data · Systems · AI.
+The website of **Muhammad Aftab Shaukat**, Founder of [ROOT](https://rootrcm.com/en/company#person-aftab). It is static HTML, CSS and JavaScript, published with GitHub Pages from `main`.
 
-- Live domain: [aftabshaukat.me](https://aftabshaukat.me/)
-- Founder profile: [ROOT leadership](https://rootrcm.com/en/company#person-aftab)
-- Hosting: GitHub Pages (static)
-- Profile and career data source: [aashaukatc/aashaukatc](https://github.com/aashaukatc/aashaukatc)
-
-## Site map
-
-| Route | Purpose |
+| Page | Purpose |
 |---|---|
-| `/` | Premium homepage, validated operating scope and illustrative dashboard |
-| `/services.html` | Healthcare RCM, business analysis, systems and AI capabilities |
-| `/work.html` | Filterable portfolio and public project references |
-| `/about.html` | Professional background, platform expertise and method |
-| `/contact.html` | Consultation inquiry with working mailto fallback |
-| `/resume.html` | Permanent print-ready professional résumé (preserved) |
-| `/hospice-nursing-home-billing-rcm.html` | Public post-acute billing research (preserved) |
-| `/remote-monitoring-rcm-architecture.html` | Public RPM/RTM research (preserved) |
-| `/sehatyaab-*.html` | Existing visual product samples (preserved) |
+| `/` | Founder profile, venture matrix, claim trace, career and direct answers |
+| `/work.html` | Venture and proof index |
+| `/services.html` | Services, with delivery and design kept apart |
+| `/about.html` | Biography, press bio and identity links |
+| `/resume.html` | Resume, with a print layout |
+| `/contact.html` | Three inquiry routes |
+| `/healthcare-rcm-transformation.html` | RCM transformation guide |
+| `/cleanroom-rcm-proof.html` | Synthetic clean-room RCM demonstration |
+| `/hospice-nursing-home-billing-rcm.html` | Post-acute billing guide |
+| `/remote-monitoring-rcm-architecture.html` | RPM and RTM billing brief |
+| `/sehatyaab-*.html` | Consumer product concepts |
 
-## Front end
+## Files
 
-- `assets/css/portfolio-v2.css`: responsive design tokens, layouts, gradients and cards.
-- `assets/js/portfolio-v2.js`: accessible mobile navigation, filterable portfolio, scroll effects and form behavior.
-- Plain HTML, CSS and JavaScript; no bundler or runtime dependencies.
+- `assets/css/styles.css` and `assets/js/app.js` serve every page. There is no build step.
+- `llms.txt`, `llms-full.txt`, `sitemap.xml` and `robots.txt` must be updated when a page changes.
+- `.github/workflows/indexnow.yml` checks the live pages after each deployment and notifies IndexNow.
+- `scripts/validate-site.mjs` checks links, images, metadata, structured data and contact privacy. Run `node scripts/validate-site.mjs` before merging.
 
-The homepage's dashboard **is a demonstration, not a live analytics product**. Trend visuals are synthetic. Operating-scope numbers are from the canonical career record, and are explicitly distinguished from demo charts.
+## Publishing rules
 
-## Contact handling
+- No personal phone number, personal email address, patient data, client data or credentials.
+- Label synthetic data as synthetic and concepts as concepts.
+- Do not claim vendor certifications, guaranteed results or unpublished outcomes.
+- State experience as 8+ years in U.S. healthcare RCM (since 2018) and 12+ years across economic analysis, enterprise operations and systems.
+- Check billing rules against current CMS sources, and change the revision date when a guide changes.
+- Keep `CNAME` and existing page addresses unchanged.
 
-The default form opens the visitor's email application with their inquiry pre-filled. **The visitor must press Send.** No backend endpoint is presented as live unless it has actually been configured. For optional server-side handling, see `worker/index.js` and `docs/contact-backend.md`.
-
-## Public publishing standard
-
-- Do not invent work history, credentials, awards, reviews, clients or outcomes.
-- Sanitize or synthesize PHI, PII, confidential data and screenshots before publication.
-- Do not expose internal planning notes, API keys or unpublished commercial assumptions.
-- Keep project lifecycle labels honest (research, concept, initiative, released product).
-- Preserve canonical career facts from `resumes/resume.json` and `brand/career-profile-source.json` in the linked profile repository.
-- Preserve research caveats and source dates; no unverified claim of formal journal publication.
-
-## GitHub Pages
-
-`CNAME` remains `aftabshaukat.me`; the GitHub Pages build deploys from the configured publication source. The URL structure is intentionally stable for SEO and existing links. Review changes on a feature branch, validate, then merge to main.
+To replace the portrait, save a square photo as both `assets/images/aftab-shaukat-portrait.webp` and `assets/images/aftab-shaukat-portrait.jpg`.

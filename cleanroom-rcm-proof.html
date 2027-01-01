@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clean-Room RCM Analytics Demonstration | Aftab Shaukat</title>
+<meta name="description" content="A synthetic demonstration of governed RCM analytics: duplicate control, schema drift, payer mapping and a publish gate. All data is fictional.">
+<meta name="author" content="Muhammad Aftab Shaukat">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#09090B">
+<link rel="canonical" href="https://aftabshaukat.me/cleanroom-rcm-proof.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Aftab Shaukat">
+<meta property="og:title" content="Clean-Room RCM Analytics Demonstration | Aftab Shaukat">
+<meta property="og:description" content="A synthetic demonstration of governed RCM analytics: duplicate control, schema drift, payer mapping and a publish gate. All data is fictional.">
+<meta property="og:url" content="https://aftabshaukat.me/cleanroom-rcm-proof.html">
+<meta property="og:image" content="https://aftabshaukat.me/assets/images/og-aftab-shaukat.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Muhammad Aftab Shaukat, Founder of ROOT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@aaaftabshaukat">
+<meta name="twitter:title" content="Clean-Room RCM Analytics Demonstration | Aftab Shaukat">
+<meta name="twitter:description" content="A synthetic demonstration of governed RCM analytics: duplicate control, schema drift, payer mapping and a publish gate. All data is fictional.">
+<meta name="twitter:image" content="https://aftabshaukat.me/assets/images/og-aftab-shaukat.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/images/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/styles.css">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://aftabshaukat.me/#website",
+   "url": "https://aftabshaukat.me/",
+   "name": "Aftab Shaukat",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://aftabshaukat.me/#person"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://aftabshaukat.me/cleanroom-rcm-proof.html#webpage",
+   "url": "https://aftabshaukat.me/cleanroom-rcm-proof.html",
+   "name": "Clean-Room RCM Analytics Demonstration | Aftab Shaukat",
+   "description": "A synthetic demonstration of governed RCM analytics: duplicate control, schema drift, payer mapping and a publish gate. All data is fictional.",
+   "isPartOf": {
+    "@id": "https://aftabshaukat.me/#website"
+   },
+   "inLanguage": "en",
+   "dateModified": "2027-01-01",
+   "about": {
+    "@id": "https://aftabshaukat.me/#person"
+   },
+   "breadcrumb": {
+    "@id": "https://aftabshaukat.me/cleanroom-rcm-proof.html#breadcrumb"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://aftabshaukat.me/#person",
+   "name": "Muhammad Aftab Shaukat",
+   "jobTitle": "Founder & RCM Solutions Architect",
+   "description": "Founder of ROOT (Revenue Operations & Outcomes Technology), working across U.S. healthcare revenue cycle operations, solutions architecture, governed data and AI-assisted workflows.",
+   "url": "https://aftabshaukat.me/",
+   "image": "https://aftabshaukat.me/assets/images/aftab-shaukat-portrait.jpg",
+   "homeLocation": {
+    "@type": "Place",
+    "name": "Rawalpindi, Pakistan"
+   },
+   "worksFor": {
+    "@id": "https://rootrcm.com/#organization"
+   },
+   "knowsAbout": [
+    "Healthcare Revenue Cycle Management",
+    "Solutions Architecture",
+    "Healthcare Data Governance",
+    "Denial Management Workflows",
+    "AI-Assisted Operations",
+    "Revenue Intelligence",
+    "RCM Transformation",
+    "Revenue Cycle Automation",
+    "Accounts Receivable Management",
+    "Payment Posting and Reconciliation",
+    "Prior Authorization Workflows",
+    "Provider Credentialing and Payer Enrollment",
+    "Hospice and Skilled Nursing Facility Billing",
+    "Remote Patient Monitoring Billing",
+    "Business Analysis",
+    "Power BI and SQL Server Reporting"
+   ],
+   "sameAs": [
+    "https://www.linkedin.com/in/healthcare-rcm-leader/",
+    "https://github.com/aashaukatc",
+    "https://orcid.org/0009-0009-0342-9877",
+    "https://rootrcm.com/en/company#person-aftab",
+    "https://x.com/aaaftabshaukat"
+   ]
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://rootrcm.com/#organization",
+   "name": "ROOT (Revenue Operations & Outcomes Technology)",
+   "url": "https://rootrcm.com/en",
+   "founder": {
+    "@id": "https://aftabshaukat.me/#person"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://aftabshaukat.me/cleanroom-rcm-proof.html#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://aftabshaukat.me/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Clean-room demonstration",
+     "item": "https://aftabshaukat.me/cleanroom-rcm-proof.html"
+    }
+   ]
+  },
+  {
+   "@type": "TechArticle",
+   "@id": "https://aftabshaukat.me/cleanroom-rcm-proof.html#article",
+   "headline": "Synthetic Clean-Room RCM Analytics Demonstration",
+   "description": "A synthetic demonstration of governed RCM analytics: duplicate control, schema drift, payer mapping and a publish gate. All data is fictional.",
+   "author": {
+    "@id": "https://aftabshaukat.me/#person"
+   },
+   "publisher": {
+    "@id": "https://aftabshaukat.me/#person"
+   },
+   "datePublished": "2027-01-01",
+   "dateModified": "2027-01-01",
+   "image": "https://aftabshaukat.me/assets/images/og-aftab-shaukat.png",
+   "mainEntityOfPage": {
+    "@id": "https://aftabshaukat.me/cleanroom-rcm-proof.html#webpage"
+   },
+   "inLanguage": "en",
+   "keywords": "healthcare RCM, data governance, schema drift, data lineage, synthetic data"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="/" aria-label="Aftab Shaukat, home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x=".75" y=".75" width="30.5" height="30.5" rx="7" fill="#111318" stroke="#3F3F46" stroke-width="1.5"/><path d="M6.6 22 11.4 10h1.9L18 22M8.5 18h7.6" fill="none" stroke="#F4F4F5" stroke-width="2.1"/><path d="M25.4 12.2c-.8-1.4-2-2-3.4-2-1.8 0-3 .9-3 2.5 0 3.8 6.7 2 6.7 6 0 1.9-1.4 3.1-3.5 3.1-1.7 0-3-.8-3.7-2.3" fill="none" stroke="#10B981" stroke-width="2.1"/></svg><span>AFTAB SHAUKAT</span><span class="on" aria-hidden="true">LIVE</span></a>
+<nav class="nav" id="nav" aria-label="Main"><a href="/work.html">Ventures</a><a href="/#lab">R&amp;D Lab</a><a href="/services.html">Architecture</a><a href="/about.html">About</a><a href="/resume.html">Resume</a><a class="only-menu" href="/contact.html">Contact</a></nav>
+<div class="tools">
+<button class="icon-btn" type="button" data-theme-toggle aria-label="Use light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.500v17a8.5 8.5 0 0 0 0-17Z" fill="currentColor"/></svg></button>
+<a class="btn solid sm" href="/contact.html">Briefing / Contact</a>
+<button class="icon-btn menu" type="button" data-menu aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7.500h16M4 16.500h16"/></svg></button>
+</div></div></header>
+<main id="main">
+<section class="page-hero img"><img src="/assets/images/governed-data.webp" width="1600" height="1000" alt="Field of dark geometric blocks at different heights, lit from one side" decoding="async"><div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Clean-room demonstration</span></nav><h1>Six messy files, one honest answer: do not publish yet</h1><p class="lead">A synthetic demonstration of how revenue cycle exports can be checked, contained and traced before anyone builds a dashboard on them.</p><div class="byline"><img src="/assets/images/aftab-shaukat-portrait.webp" width="52" height="52" alt="Muhammad Aftab Shaukat" loading="lazy"><div>By <a href="/about.html" rel="author">Muhammad Aftab Shaukat</a>, Founder of ROOT<br>Reproduced from the public code on January 1, 2027</div></div><div class="row"><a class="btn solid" href="https://github.com/aashaukatc/governance-first-cleanroom-rcm">Open the repository</a></div></div></section>
+<div class="wrap doc"><aside class="toc" aria-label="On this page"><strong>On this page</strong><a href="#problem">The problem</a><a href="#contribution">My contribution</a><a href="#input">Synthetic input</a><a href="#rules">Decision rules</a><a href="#output">Governed output</a><a href="#limits">Limitations</a><a href="#reproduce">Reproduce it</a></aside><article class="prose">
+<div class="callout"><p><strong>All data on this page is synthetic.</strong> Claims, payers, providers, dates and amounts are fictional and generated by code. This is a clean-room public research companion and not a production client platform.</p></div>
+<section id="problem"><h2>The problem</h2><p>Revenue cycle teams depend on exported reports. Those files get copied, renamed and changed without notice. A payer appears under a new name, a column moves, and the same month is loaded twice.</p><p>The dashboard still loads, so the error is invisible. The useful question is whether the numbers are safe to publish.</p></section>
+<section id="contribution"><h2>My contribution</h2><p>I wrote the working paper and designed the reference architecture behind it: report contracts, duplicate control, drift quarantine, governed mappings, row lineage, reconciliation and the publish gate. The repository carries the code, SQL Server objects, control matrix and tests.</p></section>
+<section id="input"><h2>Synthetic input</h2><p>The first scenario drops six files into intake. Each one must receive a decision.</p>
+<div class="tbl" tabindex="0" role="region" aria-label="Scenario A: what arrived and what happened to it"><table><caption>Scenario A: what arrived and what happened to it</caption><thead><tr><th scope="col">File</th><th scope="col">Decision</th><th scope="col">Why</th></tr></thead><tbody><tr><th scope="row">claim_financial_export_2026Q1.csv</th><td class="g">Accepted</td><td>It matches the approved claim contract.</td></tr><tr><th scope="row">claim_financial_export_2026Q1_COPY.csv</th><td class="y">Quarantined as duplicate</td><td>Its SHA-256 fingerprint is identical to the first file.</td></tr><tr><th scope="row">claim_financial_export_2026Q2_CHANGED.csv</th><td class="y">Quarantined for drift</td><td>“Payer Name” is missing and two unexpected columns appeared.</td></tr><tr><th scope="row">denials_export_2026Q1.csv</th><td class="g">Accepted</td><td>It matches the approved denial contract.</td></tr><tr><th scope="row">provider_payments_export_2026Q1.csv</th><td class="g">Accepted</td><td>It matches the approved payment contract.</td></tr><tr><th scope="row">misc_operational_export.csv</th><td class="y">Held for onboarding</td><td>No approved contract covers this report type.</td></tr></tbody></table></div>
+<div class="tbl" tabindex="0" role="region" aria-label="One synthetic claim row after intake"><table><caption>One synthetic claim row after intake</caption><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Claim</th><td>SYN-000001</td></tr><tr><th scope="row">Payer</th><td>Meridian Blue Health (fictional)</td></tr><tr><th scope="row">CPT</th><td>99213</td></tr><tr><th scope="row">Charge</th><td>$85.00</td></tr><tr><th scope="row">Payment + adjustment + balance</th><td>$71.40 + $13.60 + $0.00 = $85.00</td></tr><tr><th scope="row">Source file</th><td>claim_financial_export_2026Q1.csv</td></tr><tr><th scope="row">Source fingerprint</th><td>917044d530bd…</td></tr></tbody></table></div></section>
+<section id="rules"><h2>Decision rules</h2><p>Seven controls run in the Python demonstration. The overall result takes the worst status, so one RED control blocks publication.</p>
+<div class="tbl" tabindex="0" role="region" aria-label="Controls and results in both scenarios"><table><caption>Controls and results in both scenarios</caption><thead><tr><th scope="col">Control</th><th scope="col">Rule</th><th scope="col">Scenario A</th><th scope="col">Scenario B</th></tr></thead><tbody><tr><th scope="row">INT-001</th><td>Every source file receives a decision</td><td class="g mono">GREEN</td><td class="g mono">GREEN</td></tr><tr><th scope="row">INT-002</th><td>Identical duplicates are blocked</td><td class="y mono">YELLOW</td><td class="g mono">GREEN</td></tr><tr><th scope="row">INT-003</th><td>Schema drift is quarantined</td><td class="y mono">YELLOW</td><td class="g mono">GREEN</td></tr><tr><th scope="row">INT-004</th><td>Unknown report types stay visible</td><td class="y mono">YELLOW</td><td class="g mono">GREEN</td></tr><tr><th scope="row">MAP-001</th><td>Accepted values are fully mapped</td><td class="r mono">RED</td><td class="g mono">GREEN</td></tr><tr><th scope="row">FIN-001</th><td>Charge = payment + adjustment + balance</td><td class="g mono">GREEN</td><td class="g mono">GREEN</td></tr><tr><th scope="row">LIN-001</th><td>Clean rows keep source file and fingerprint</td><td class="g mono">GREEN</td><td class="g mono">GREEN</td></tr></tbody></table></div></section>
+<section id="output"><h2>Governed output</h2><p>Scenario A ends RED because one accepted claim, SYN-000179, names a payer with no approved mapping: “Frontier Regional Plan”. The pipeline does not file it under “Other”. It stops and asks for a decision.</p><p>In Scenario B the mapping is approved and only conforming files are supplied. The gate turns GREEN.</p>
+<div class="tbl" tabindex="0" role="region" aria-label="Result of each run"><table><caption>Result of each run</caption><thead><tr><th scope="col">Measure</th><th scope="col">Scenario A</th><th scope="col">Scenario B</th></tr></thead><tbody><tr><th scope="row">Publish gate</th><td class="r mono">RED</td><td class="g mono">GREEN</td></tr><tr><th scope="row">Source files</th><td>6</td><td>3</td></tr><tr><th scope="row">Accepted files</th><td>3</td><td>3</td></tr><tr><th scope="row">Clean claims</th><td>180</td><td>180</td></tr><tr><th scope="row">Clean denials</th><td>20</td><td>20</td></tr><tr><th scope="row">Duplicates, drift, unknown types</th><td>1, 1, 1</td><td>0, 0, 0</td></tr><tr><th scope="row">Unmapped values</th><td>1</td><td>0</td></tr><tr><th scope="row">Reconciliation exceptions</th><td>0</td><td>0</td></tr></tbody></table></div>
+<div class="callout good"><p><strong>What this shows:</strong> both runs produce the same number of clean claims. Row counts alone would not have revealed the problem. The mapping control did.</p></div></section>
+<section id="limits"><h2>Limitations</h2><ul class="list"><li>Synthetic data does not carry the full variety or volume of production exports.</li><li>The demonstration covers three report types. A working operation may have dozens.</li><li>A fingerprint catches identical files. It does not catch partial overlaps or replacement extracts.</li><li>Contracts here check column headers. Production contracts also need types, allowed values, grain and date rules.</li><li>It does not establish regulatory compliance, and it does not measure financial improvement.</li></ul></section>
+<section id="reproduce"><h2>Reproduce it</h2><p>Clone <a class="link" href="https://github.com/aashaukatc/governance-first-cleanroom-rcm">github.com/aashaukatc/governance-first-cleanroom-rcm</a> and run these three commands. No database server is needed.</p><ol class="flow"><li><code>python scripts/generate_synthetic_fixtures.py</code><span>Creates the fictional files.</span></li><li><code>python run_demo.py</code><span>Runs both scenarios and writes the results.</span></li><li><code>python -m pytest -q</code><span>Runs the acceptance tests.</span></li></ol><p>Release v0.1.1 is licensed under Apache 2.0. Citation details are in the repository’s CITATION.cff file.</p><div class="row"><a class="btn solid" href="/contact.html?for=research">Discuss this research</a><a class="btn" href="/hospice-nursing-home-billing-rcm.html">Read the hospice billing brief</a></div></section></article></div>
+</main>
+<footer class="foot"><div class="wrap">
+<div class="foot-grid">
+<div class="about"><a class="brand" href="/" style="color:var(--text)"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x=".75" y=".75" width="30.5" height="30.5" rx="7" fill="#111318" stroke="#3F3F46" stroke-width="1.5"/><path d="M6.6 22 11.4 10h1.9L18 22M8.5 18h7.6" fill="none" stroke="#F4F4F5" stroke-width="2.1"/><path d="M25.4 12.2c-.8-1.4-2-2-3.4-2-1.8 0-3 .9-3 2.5 0 3.8 6.7 2 6.7 6 0 1.9-1.4 3.1-3.5 3.1-1.7 0-3-.8-3.7-2.3" fill="none" stroke="#10B981" stroke-width="2.1"/></svg><span>AFTAB SHAUKAT</span></a>
+<p style="margin-top:16px">Startup builder focused on Healthcare, Operations, Data, and AI. I solve business problems, build systems, and create future-ready products.</p>
+<p style="margin-top:12px">Rawalpindi, Pakistan, working with U.S. healthcare teams.</p></div>
+<nav aria-label="Site"><h2>Site</h2><ul><li><a href="/work.html">Venture index</a></li><li><a href="/services.html">Services</a></li><li><a href="/about.html">About</a></li><li><a href="/resume.html">Resume</a></li><li><a href="/contact.html">Contact</a></li></ul></nav>
+<nav aria-label="Proof pages"><h2>Proof pages</h2><ul><li><a href="/healthcare-rcm-transformation.html">RCM transformation guide</a></li><li><a href="/cleanroom-rcm-proof.html">Clean-room RCM demonstration</a></li><li><a href="/hospice-nursing-home-billing-rcm.html">Hospice and nursing home billing</a></li><li><a href="/remote-monitoring-rcm-architecture.html">Remote monitoring billing</a></li></ul></nav>
+</div>
+<div class="ids"><h2>Official verified profiles</h2><ul><li><a rel="me" href="https://rootrcm.com/en/company#person-aftab">ROOT founder profile</a></li><li><a rel="me" href="https://www.linkedin.com/in/healthcare-rcm-leader/">LinkedIn</a></li><li><a rel="me" href="https://github.com/aashaukatc">GitHub</a></li><li><a rel="me" href="https://orcid.org/0009-0009-0342-9877">ORCID</a></li><li><a rel="me" href="https://x.com/aaaftabshaukat">X @aaaftabshaukat</a></li></ul></div>
+<div class="base"><span>© 2027 Muhammad Aftab Shaukat</span><span>No client or patient information is published here. <a href="/llms.txt">llms.txt</a></span></div>
+</div></footer>
+<script src="/assets/js/app.js" defer></script>
+</body>
+</html>
