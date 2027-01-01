@@ -93,8 +93,8 @@ Links: https://maslayehhai.com/, https://github.com/aashaukatc/maslayehhai
 Stage: In build / Beta
 Problem: Booking independent beauty services often depends on informal messages, with little shared clarity on availability, price or trust.
 Approach: A marketplace concept that connects customers with beauty-service providers, with privacy considered from the start.
-Status: In exploration. No user numbers, revenue or launch claims are made.
-Links: https://aynamate.life/
+Status: In exploration. There is no public website yet. No user numbers, revenue or launch claims are made.
+Links: https://aftabshaukat.me/contact.html?for=partner
 
 ### Sehatyaab Fresh Batch
 Stage: In build / Beta
