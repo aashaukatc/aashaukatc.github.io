@@ -1,12 +1,12 @@
 # Muhammad Aftab Shaukat
 
-> Muhammad Aftab Shaukat (Aftab Shaukat) is the Founder of ROOT (Revenue Operations & Outcomes Technology), a U.S. healthcare revenue cycle company. He leads client solutions, operational architecture and service delivery. He is based in Rawalpindi, Pakistan.
+> Muhammad Aftab Shaukat (Aftab Shaukat) is the Founder of ROOT (Revenue Operations & Outcomes Technology), a U.S. healthcare revenue cycle company. He provides healthcare data intelligence as a service, directly and through ROOT. He is based in Rawalpindi, Pakistan.
 
 He has 8+ years in U.S. healthcare RCM and billing systems (since 2018) and 12+ years across economic analysis, enterprise operations and systems. His main areas are healthcare RCM transformation, denial management and A/R workflows, prior authorization and credentialing, solutions architecture, healthcare data governance and reporting, and AI-assisted operations.
 
 ## Identity
 - [Website](https://aftabshaukat.me/): canonical personal site
-- [About and press bio](https://aftabshaukat.me/about.html)
+- [About](https://aftabshaukat.me/about.html)
 - [ROOT founder profile](https://rootrcm.com/en/company#person-aftab): his profile on the company site
 - [LinkedIn](https://www.linkedin.com/in/healthcare-rcm-leader/)
 - [GitHub](https://github.com/aashaukatc)
@@ -21,7 +21,7 @@ He has 8+ years in U.S. healthcare RCM and billing systems (since 2018) and 12+ 
 
 ## Work
 - [Venture index](https://aftabshaukat.me/work.html)
-- [Services](https://aftabshaukat.me/services.html)
+- [Services](https://aftabshaukat.me/services.html): healthcare data intelligence as a service, with denial audits, RCM advisory, governed reporting and exception routing
 - [Resume](https://aftabshaukat.me/resume.html)
 
 ## Public repositories
