@@ -7,7 +7,7 @@ The website of **Muhammad Aftab Shaukat**, Founder of [ROOT](https://rootrcm.com
 | `/` | Founder profile, venture matrix, claim trace, career and direct answers |
 | `/work.html` | Venture and proof index |
 | `/services.html` | Services, with delivery and design kept apart |
-| `/about.html` | Biography, press bio and identity links |
+| `/about.html` | Biography and career record |
 | `/resume.html` | Resume, with a print layout |
 | `/contact.html` | Three inquiry routes |
 | `/healthcare-rcm-transformation.html` | RCM transformation guide |
