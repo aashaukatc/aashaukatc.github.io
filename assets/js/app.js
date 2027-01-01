@@ -90,7 +90,7 @@
         status.textContent = "Sending…";
         try {
           const r = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ name: form.elements.name.value, email: form.elements.email.value, service: m.topic, message: form.elements.message.value }) });
+            body: JSON.stringify({ name: form.elements.name.value, email: form.elements.email.value, service: m.topic, message: `Organization: ${form.elements.organization.value.trim() || "Not given"}\n\n${form.elements.message.value}` }) });
           if (!r.ok) throw new Error(String(r.status));
           form.reset(); syncLane();
           status.textContent = "Inquiry sent.";
