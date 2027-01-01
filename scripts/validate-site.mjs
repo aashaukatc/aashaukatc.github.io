@@ -16,7 +16,13 @@ for(const page of pages){
  for(const token of ["<title>","name=\"description\"","rel=\"canonical\"","<main id=\"main\">","</main>","</footer>","/assets/css/portfolio-v2.css","/assets/js/portfolio-v2.js"])if(!html.includes(token))errors.push(page+": missing "+token);
  const match=html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
  if(!match){errors.push(page+": JSON-LD missing")}else{
-  try{const obj=JSON.parse(match[1]);if(!obj["@graph"]?.some(item=>item["@type"]==="Person"))errors.push(page+": Person schema missing")}
+  try{
+   const obj=JSON.parse(match[1]);
+   const person=obj["@graph"]?.find(item=>item["@type"]==="Person");
+   if(!person || person["@id"]!=="https://aftabshaukat.me/#person" || person.name!=="Muhammad Aftab Shaukat")errors.push(page+": consistent Person identity missing");
+   if(!person?.sameAs?.includes("https://rootrcm.com/en/company#person-aftab") || person?.worksFor?.["@id"]!=="https://rootrcm.com/#organization")errors.push(page+": reciprocal ROOT identity missing");
+   if(page==="about.html" && !obj["@graph"]?.some(item=>item["@type"]==="ProfilePage" && item.mainEntity?.["@id"]===person?.["@id"]))errors.push(page+": ProfilePage mainEntity missing");
+  }
   catch(e){errors.push(page+": invalid JSON-LD "+e.message)}
  }
  const urls=[...html.matchAll(/(?:href|src)="([^"]+)"/g)].map(m=>m[1]);
