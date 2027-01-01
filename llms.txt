@@ -1,0 +1,13 @@
+# Muhammad Aftab Shaukat
+
+Founder of ROOT — Revenue Operations & Outcomes Technology Incorporated. Healthcare revenue-cycle operations leader, solutions architect, business analyst and applied data-intelligence researcher.
+
+- [Professional portfolio](https://aftabshaukat.me/)
+- [About and career scope](https://aftabshaukat.me/about.html)
+- [Selected work and research](https://aftabshaukat.me/work.html)
+- [ROOT leadership](https://rootrcm.com/en/company#person-aftab)
+- [GitHub profile](https://github.com/aashaukatc)
+- [ORCID](https://orcid.org/0009-0009-0342-9877)
+- [Governance-first clean-room RCM working paper](https://github.com/aashaukatc/governance-first-cleanroom-rcm)
+
+Professional operating-scope figures on the portfolio are historical scope, not ROOT's client results. Research demonstrations use synthetic data.

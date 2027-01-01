@@ -1,8 +1,9 @@
 # AftabShaukat.me — professional portfolio
 
-Canonical professional website for **Muhammad Aftab Shaukat**. Healthcare RCM · Operations · Data · Systems · AI.
+Canonical professional website for **Muhammad Aftab Shaukat**. Founder of ROOT · Healthcare RCM · Operations · Data · Systems · AI.
 
 - Live domain: [aftabshaukat.me](https://aftabshaukat.me/)
+- Founder profile: [ROOT leadership](https://rootrcm.com/en/company#person-aftab)
 - Hosting: GitHub Pages (static)
 - Profile and career data source: [aashaukatc/aashaukatc](https://github.com/aashaukatc/aashaukatc)
 
