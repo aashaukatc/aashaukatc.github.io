@@ -1,1204 +1,205 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<!doctype html>
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>U.S. Remote Monitoring RCM Architecture (RPM/RTM/Ambient) | Aftab Shaukat</title>
-    <meta name="description" content="Strategic SPA covering U.S. remote patient monitoring (RPM), remote therapeutic monitoring (RTM), ambient safety monitoring, CPT/HCPCS logic, POS/modifiers, denial patterns, and EDI 837/835 architecture for healthcare practice transformation." />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="author" content="Aftab Shaukat" />
-    <meta name="theme-color" content="#080b12" />
-    <link rel="canonical" href="https://aftabshaukat.me/remote-monitoring-rcm-architecture.html" />
-    <meta property="og:type" content="article" />
-    <meta property="og:title" content="U.S. Remote Monitoring RCM Architecture (RPM/RTM/Ambient)" />
-    <meta property="og:description" content="Strategic architecture for RPM, RTM, ambient monitoring, care-management billing integration, denial engineering, and EDI precision in U.S. healthcare." />
-    <meta property="og:url" content="https://aftabshaukat.me/remote-monitoring-rcm-architecture.html" />
-    <meta property="og:site_name" content="Aftab Shaukat" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="U.S. Remote Monitoring RCM Architecture (RPM/RTM/Ambient)" />
-    <meta name="twitter:description" content="Publication-ready strategic blueprint for RPM/RTM/ambient operations, policy logic, and claims architecture." />
-    <script type="application/ld+json">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Remote Monitoring Billing Architecture, RPM and RTM | Aftab Shaukat</title>
+<meta name="description" content="RPM and RTM billing by code: day counts, minutes, live contact, evidence and claim holds, updated for the Medicare rules effective January 1, 2027.">
+<meta name="author" content="Muhammad Aftab Shaukat">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#09090B">
+<link rel="canonical" href="https://aftabshaukat.me/remote-monitoring-rcm-architecture.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Aftab Shaukat">
+<meta property="og:title" content="Remote Monitoring Billing Architecture, RPM and RTM | Aftab Shaukat">
+<meta property="og:description" content="RPM and RTM billing by code: day counts, minutes, live contact, evidence and claim holds, updated for the Medicare rules effective January 1, 2027.">
+<meta property="og:url" content="https://aftabshaukat.me/remote-monitoring-rcm-architecture.html">
+<meta property="og:image" content="https://aftabshaukat.me/assets/images/og-aftab-shaukat.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Muhammad Aftab Shaukat, Founder of ROOT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@aaaftabshaukat">
+<meta name="twitter:title" content="Remote Monitoring Billing Architecture, RPM and RTM | Aftab Shaukat">
+<meta name="twitter:description" content="RPM and RTM billing by code: day counts, minutes, live contact, evidence and claim holds, updated for the Medicare rules effective January 1, 2027.">
+<meta name="twitter:image" content="https://aftabshaukat.me/assets/images/og-aftab-shaukat.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/images/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/styles.css">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://aftabshaukat.me/#website",
+   "url": "https://aftabshaukat.me/",
+   "name": "Aftab Shaukat",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://aftabshaukat.me/#person"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://aftabshaukat.me/remote-monitoring-rcm-architecture.html#webpage",
+   "url": "https://aftabshaukat.me/remote-monitoring-rcm-architecture.html",
+   "name": "Remote Monitoring Billing Architecture, RPM and RTM | Aftab Shaukat",
+   "description": "RPM and RTM billing by code: day counts, minutes, live contact, evidence and claim holds, updated for the Medicare rules effective January 1, 2027.",
+   "isPartOf": {
+    "@id": "https://aftabshaukat.me/#website"
+   },
+   "inLanguage": "en",
+   "dateModified": "2027-01-01",
+   "about": {
+    "@id": "https://aftabshaukat.me/#person"
+   },
+   "breadcrumb": {
+    "@id": "https://aftabshaukat.me/remote-monitoring-rcm-architecture.html#breadcrumb"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://aftabshaukat.me/#person",
+   "name": "Muhammad Aftab Shaukat",
+   "jobTitle": "Founder & RCM Solutions Architect",
+   "description": "Founder of ROOT (Revenue Operations & Outcomes Technology), working across U.S. healthcare revenue cycle operations, solutions architecture, governed data and AI-assisted workflows.",
+   "url": "https://aftabshaukat.me/",
+   "image": "https://aftabshaukat.me/assets/images/aftab-shaukat-portrait.jpg",
+   "homeLocation": {
+    "@type": "Place",
+    "name": "Rawalpindi, Pakistan"
+   },
+   "worksFor": {
+    "@id": "https://rootrcm.com/#organization"
+   },
+   "knowsAbout": [
+    "Healthcare Revenue Cycle Management",
+    "Solutions Architecture",
+    "Healthcare Data Governance",
+    "Denial Management Workflows",
+    "AI-Assisted Operations",
+    "Revenue Intelligence",
+    "RCM Transformation",
+    "Revenue Cycle Automation",
+    "Accounts Receivable Management",
+    "Payment Posting and Reconciliation",
+    "Prior Authorization Workflows",
+    "Provider Credentialing and Payer Enrollment",
+    "Hospice and Skilled Nursing Facility Billing",
+    "Remote Patient Monitoring Billing",
+    "Business Analysis",
+    "Power BI and SQL Server Reporting"
+   ],
+   "sameAs": [
+    "https://www.linkedin.com/in/healthcare-rcm-leader/",
+    "https://github.com/aashaukatc",
+    "https://orcid.org/0009-0009-0342-9877",
+    "https://rootrcm.com/en/company#person-aftab",
+    "https://x.com/aaaftabshaukat"
+   ]
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://rootrcm.com/#organization",
+   "name": "ROOT (Revenue Operations & Outcomes Technology)",
+   "url": "https://rootrcm.com/en",
+   "founder": {
+    "@id": "https://aftabshaukat.me/#person"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://aftabshaukat.me/remote-monitoring-rcm-architecture.html#breadcrumb",
+   "itemListElement": [
     {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "U.S. Remote Monitoring RCM Architecture (RPM/RTM/Ambient)",
-      "description": "Strategic SPA covering U.S. remote monitoring operations, policy, reimbursement, and EDI architecture.",
-      "author": {"@type": "Person", "name": "Aftab Shaukat"},
-      "publisher": {"@type": "Person", "name": "Aftab Shaukat"},
-      "datePublished": "2026-05-27",
-      "dateModified": "2026-05-27",
-      "mainEntityOfPage": "https://aftabshaukat.me/remote-monitoring-rcm-architecture.html",
-      "articleSection": ["Healthcare RCM", "Remote Monitoring", "RPM", "RTM", "EDI"],
-      "keywords": "RPM, RTM, remote monitoring billing, CPT, HCPCS, CCM, PCM, TCM, NCD, LCD, EDI 837, EDI 835"
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://aftabshaukat.me/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Remote monitoring billing",
+     "item": "https://aftabshaukat.me/remote-monitoring-rcm-architecture.html"
     }
-    </script>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet" />
-
-    <style>
-        :root {
-            --bg: #0f1115;
-            --panel: rgba(23, 27, 34, 0.7);
-            --panel-soft: rgba(17, 21, 27, 0.65);
-            --line: rgba(245, 241, 232, 0.14);
-            --text: #f5f1e8;
-            --muted: #d2c9bc;
-            --gold: #d3a85c;
-            --blue: #7bb6ff;
-        }
-        body {
-            font-family: 'Inter', sans-serif;
-            background:
-                radial-gradient(circle at 0% 0%, rgba(211, 168, 92, 0.18), transparent 32%),
-                radial-gradient(circle at 100% 10%, rgba(123, 182, 255, 0.18), transparent 32%),
-                var(--bg);
-            color: var(--text);
-            position: relative;
-        }
-        body::before,
-        body::after {
-            content: "";
-            position: fixed;
-            width: 380px;
-            height: 380px;
-            border-radius: 999px;
-            z-index: -1;
-            filter: blur(85px);
-            opacity: 0.18;
-            pointer-events: none;
-        }
-        body::before {
-            top: -120px;
-            right: -80px;
-            background: #74b8ff;
-        }
-        body::after {
-            bottom: -120px;
-            left: -80px;
-            background: #d3a85c;
-        }
-        h1, h2, h3, .serif-font {
-            font-family: 'Merriweather', serif;
-        }
-        .bg-white {
-            background: var(--panel) !important;
-            backdrop-filter: blur(14px);
-            border-color: var(--line) !important;
-        }
-        .bg-slate-50, .bg-slate-50\/70, .bg-slate-50\/50 {
-            background: var(--panel-soft) !important;
-            border-color: var(--line) !important;
-        }
-        .border-slate-200, .border-slate-100 {
-            border-color: var(--line) !important;
-        }
-        .text-slate-900, .text-slate-800, .text-slate-700 {
-            color: var(--text) !important;
-        }
-        .text-slate-600, .text-slate-500, .text-slate-400 {
-            color: var(--muted) !important;
-        }
-        .text-slate-600 {
-            color: #d3cbc0 !important;
-        }
-        .text-slate-500,
-        .text-slate-400 {
-            color: #c4bcaf !important;
-        }
-        .text-blue-900 {
-            color: #dfeeff !important;
-        }
-        .text-blue-700 {
-            color: var(--blue) !important;
-        }
-        .bg-blue-50 {
-            background: rgba(59, 130, 246, 0.14) !important;
-            border-color: rgba(123, 182, 255, 0.26) !important;
-        }
-        .bg-blue-700 {
-            background: linear-gradient(90deg, rgba(76, 135, 255, 0.94), rgba(87, 158, 255, 0.94)) !important;
-        }
-        .tab-btn.active {
-            border-bottom: 2px solid #74b8ff;
-            color: #9fcdff;
-            font-weight: 600;
-        }
-        nav.main-nav {
-            background: rgba(10, 14, 22, 0.94) !important;
-            border-bottom: 1px solid rgba(245, 241, 232, 0.2) !important;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.28);
-        }
-        nav.main-nav a.text-slate-600 {
-            color: #f2ebde !important;
-        }
-        nav.main-nav a.text-slate-600:hover {
-            color: #d8e9ff !important;
-        }
-        nav.main-nav a.text-blue-700 { color: #7bb6ff !important; }
-        nav.main-nav a.text-blue-900 { color: #f8f2e8 !important; }
-        .px-6.py-3.rounded-md.text-blue-800 { color: #f7fbff !important; font-weight: 700; }
-        .px-6.py-3.rounded-md.text-blue-800:hover { color: #ffffff !important; background: rgba(123, 182, 255, 0.2) !important; }
-        .quick-jump { color: #f8f3ea !important; }
-        thead.bg-slate-100,
-        table thead,
-        table thead tr {
-            background: rgba(54, 71, 96, 0.86) !important;
-        }
-        thead.bg-slate-100 th,
-        table thead th {
-            color: #f6f8ff !important;
-            font-weight: 700;
-            border-bottom: 1px solid rgba(245, 241, 232, 0.26);
-        }
-        table tbody td {
-            color: #ebe4d8 !important;
-        }
-        .chart-container {
-            position: relative;
-            width: 100%;
-            max-width: 900px;
-            margin-left: auto;
-            margin-right: auto;
-            height: 360px;
-            max-height: 430px;
-        }
-        @media (min-width: 768px) {
-            .chart-container {
-                height: 410px;
-            }
-        }
-        .mini-code {
-            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-            background: rgba(12, 16, 23, 0.9);
-            color: #e2e8f0;
-            border-radius: 12px;
-            border: 1px solid var(--line);
-            padding: 0.9rem;
-            font-size: 0.82rem;
-            line-height: 1.45;
-            overflow-x: auto;
-        }
-        .matrix-table td,
-        .matrix-table th {
-            vertical-align: top;
-        }.glass-hero-card {
-            background: linear-gradient(135deg, rgba(34, 42, 55, 0.72), rgba(23, 27, 34, 0.78));
-            border: 1px solid var(--line);
-            border-radius: 16px;
-            padding: 1rem;
-            backdrop-filter: blur(12px);
-        }
-        .infographic-node {
-            border: 1px solid var(--line);
-            border-radius: 14px;
-            background: rgba(255, 255, 255, 0.04);
-            padding: 0.9rem;
-        }
-        .impact-meter {
-            position: relative;
-            height: 12px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.08);
-            overflow: hidden;
-        }
-        .impact-meter > span {
-            display: block;
-            height: 100%;
-            border-radius: 999px;
-            background: linear-gradient(90deg, #74b8ff, #d3a85c);
-        }
-        .quick-jump {
-            position: fixed;
-            right: 20px;
-            bottom: 20px;
-            z-index: 55;
-            width: 46px;
-            height: 46px;
-            border-radius: 999px;
-            border: 1px solid var(--line);
-            background: rgba(23, 27, 34, 0.82);
-            color: var(--text);
-            backdrop-filter: blur(10px);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-        }
-        .reveal {
-            opacity: 0;
-            transform: translateY(18px);
-            transition: opacity 0.55s ease, transform 0.55s ease;
-        }
-        .reveal.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .section-chip {
-            display: inline-block;
-            font-size: 0.7rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: #9fcdff;
-            border: 1px solid rgba(123, 182, 255, 0.3);
-            border-radius: 999px;
-            padding: 0.25rem 0.5rem;
-            margin-bottom: 0.7rem;
-        }
-        @media (max-width: 1024px) {
-            .quick-jump {
-                right: 14px;
-                bottom: 14px;
-            }
-        }
-    </style>
+   ]
+  },
+  {
+   "@type": "TechArticle",
+   "@id": "https://aftabshaukat.me/remote-monitoring-rcm-architecture.html#article",
+   "headline": "Remote Monitoring Billing: Prove the Days, the Minutes and the Contact",
+   "description": "RPM and RTM billing by code: day counts, minutes, live contact, evidence and claim holds, updated for the Medicare rules effective January 1, 2027.",
+   "author": {
+    "@id": "https://aftabshaukat.me/#person"
+   },
+   "publisher": {
+    "@id": "https://aftabshaukat.me/#person"
+   },
+   "datePublished": "2026-05-27",
+   "dateModified": "2027-01-01",
+   "image": "https://aftabshaukat.me/assets/images/og-aftab-shaukat.png",
+   "mainEntityOfPage": {
+    "@id": "https://aftabshaukat.me/remote-monitoring-rcm-architecture.html#webpage"
+   },
+   "inLanguage": "en",
+   "keywords": "RPM billing, RTM billing, 99445, 99454, 99457, 99470, CY 2027 fee schedule, EDI 837, EDI 835"
+  }
+ ]
+}
+</script>
 </head>
-<body class="antialiased">
-    <nav class="main-nav fixed w-full backdrop-blur-md z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16 items-center">
-                <a href="/" class="text-lg sm:text-xl font-bold tracking-tight text-blue-900 serif-font">Aftab Shaukat Research</a>
-                <div class="hidden md:flex space-x-7">
-                    <a href="#executive-summary" class="text-sm font-medium text-slate-600 hover:text-blue-700">Executive Summary</a>
-                    <a href="#varieties" class="text-sm font-medium text-slate-600 hover:text-blue-700">RPM vs RTM</a>
-                    <a href="#architecture" class="text-sm font-medium text-slate-600 hover:text-blue-700">Architecture</a>
-                    <a href="#billing" class="text-sm font-medium text-slate-600 hover:text-blue-700">Billing Policy</a>
-                    <a href="#care-management" class="text-sm font-medium text-slate-600 hover:text-blue-700">CCM/PCM/TCM</a>
-                    <a href="#regulatory" class="text-sm font-medium text-slate-600 hover:text-blue-700">NCD/LCD</a>
-                    <a href="#edi" class="text-sm font-medium text-slate-600 hover:text-blue-700">EDI</a>
-                    <a href="#publication-standards" class="text-sm font-medium text-slate-600 hover:text-blue-700">Standards</a>
-                    <a href="#simulator" class="text-sm font-medium text-blue-700 hover:text-blue-900">Impact Model</a>
-                </div>
-            </div>
-        </div>
-    </nav>
-
-    <main id="top" class="pt-24 pb-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
-            <div class="text-center max-w-5xl mx-auto">
-                <span class="text-xs font-bold tracking-wider text-blue-700 uppercase bg-blue-50 px-3 py-1 rounded-full border border-blue-100">Public Research Asset · U.S. Healthcare Practice Management</span>
-                <h1 class="mt-6 text-4xl tracking-tight font-extrabold text-slate-900 sm:text-5xl md:text-6xl">
-                    Remote Monitoring Revenue Engine<br />
-                    <span class="text-3xl sm:text-4xl md:text-5xl text-slate-600 font-normal mt-2 block">RPM · RTM · Ambient Safety + RCM + EDI Precision</span>
-                </h1>
-                <p class="mt-6 max-w-4xl mx-auto text-lg text-slate-600 leading-relaxed">
-                    This strategic blueprint expands beyond a single case study into a full operating system for modern remote monitoring vendors in the United States: device pathways, staffing models, coding logic, denial prevention, and clean-claim EDI architecture.
-                </p>
-                <div class="mt-8 flex justify-center gap-4 flex-wrap">
-                    <a href="#executive-summary" class="px-6 py-3 rounded-md text-white bg-blue-700 hover:bg-blue-800 shadow-sm transition-all">Start Brief</a>
-                    <a href="/" class="px-6 py-3 rounded-md text-blue-800 bg-blue-50 border border-blue-100 hover:bg-blue-100">Back to Portfolio</a>
-                </div>
-                <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
-                    <div class="glass-hero-card">
-                        <p class="text-xs uppercase tracking-wider text-slate-400">Signal Density</p>
-                        <p class="text-2xl font-bold text-slate-100 mt-1">68% Noise</p>
-                        <p class="text-xs text-slate-500 mt-1">Typical non-actionable event share before triage logic.</p>
-                    </div>
-                    <div class="glass-hero-card">
-                        <p class="text-xs uppercase tracking-wider text-slate-400">Revenue Risk</p>
-                        <p class="text-2xl font-bold text-slate-100 mt-1">CO-11 / CO-97</p>
-                        <p class="text-xs text-slate-500 mt-1">Most common denial signatures in remote-care workflows.</p>
-                    </div>
-                    <div class="glass-hero-card">
-                        <p class="text-xs uppercase tracking-wider text-slate-400">Control Plane</p>
-                        <p class="text-2xl font-bold text-slate-100 mt-1">837 + 835</p>
-                        <p class="text-xs text-slate-500 mt-1">Claim composition and remittance intelligence loop.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <section id="xfactor-overview" class="mt-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
-                <span class="section-chip">Experience Layer</span>
-                <h2 class="text-3xl font-bold text-slate-900 mb-4">At-a-Glance Infographic Overview</h2>
-                <p class="text-slate-600 mb-6">A one-screen executive view of where value is created and where operational friction concentrates.</p>
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-                    <div class="infographic-node">
-                        <p class="text-sm font-semibold text-slate-200 mb-2">Operational Complexity</p>
-                        <div class="space-y-3 text-xs text-slate-400">
-                            <div>
-                                <div class="flex justify-between mb-1"><span>RPM + RTM Coordination</span><span>High</span></div>
-                                <div class="impact-meter"><span style="width:85%"></span></div>
-                            </div>
-                            <div>
-                                <div class="flex justify-between mb-1"><span>Claim Rule Versioning</span><span>Very high</span></div>
-                                <div class="impact-meter"><span style="width:92%"></span></div>
-                            </div>
-                            <div>
-                                <div class="flex justify-between mb-1"><span>Clinical Triage Load</span><span>Medium</span></div>
-                                <div class="impact-meter"><span style="width:62%"></span></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="infographic-node">
-                        <p class="text-sm font-semibold text-slate-200 mb-2">Value Levers</p>
-                        <ul class="space-y-2 text-xs text-slate-400">
-                            <li>1. Artifact suppression before nurse queue ingestion</li>
-                            <li>2. Day-window eligibility logic for supply and management codes</li>
-                            <li>3. Real-time modifier and diagnosis compatibility checks</li>
-                            <li>4. ERA feedback loop to retrain billing logic</li>
-                        </ul>
-                    </div>
-                    <div class="infographic-node">
-                        <p class="text-sm font-semibold text-slate-200 mb-2">Strategic Outcome Track</p>
-                        <ul class="space-y-2 text-xs text-slate-400">
-                            <li><strong class="text-slate-200">Clinical:</strong> fewer missed true-positive events</li>
-                            <li><strong class="text-slate-200">Financial:</strong> faster collection cycles, lower denials</li>
-                            <li><strong class="text-slate-200">Institutional:</strong> publishable governance maturity</li>
-                            <li><strong class="text-slate-200">Reputation:</strong> trusted execution across care and revenue</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="executive-summary" class="mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 md:p-12">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
-                    <div class="col-span-1 md:col-span-2">
-                        <h2 class="text-2xl font-bold text-slate-900 mb-4">Executive Summary</h2>
-                        <p class="text-slate-600 mb-4 leading-relaxed">
-                            U.S. remote monitoring programs now require tightly coupled clinical operations, software intelligence, and revenue-cycle discipline. Pure monitoring volume without coding, documentation, and billing control creates negative margin growth and denial-heavy cash flow.
-                        </p>
-                        <p class="text-slate-600 mb-4 leading-relaxed">
-                            <strong>Core thesis:</strong> high-performance vendors treat RPM, RTM, and ambient monitoring as one coordinated data and revenue chain. Data capture, clinical intervention, CPT governance, and EDI submission must be designed as one pipeline.
-                        </p>
-                        <p class="text-slate-600 leading-relaxed">
-                            This page maps implementation at three levels: (1) operational design and care workflow, (2) coding and payer policy execution, and (3) claims-grade data architecture (837P, 837I, 835) to protect collections.
-                        </p>
-                    </div>
-                    <div class="col-span-1 bg-slate-50 p-6 rounded-xl border border-slate-200 flex flex-col justify-center">
-                        <h3 class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-4">Strategic Pillars</h3>
-                        <ul class="space-y-3 text-sm text-slate-700">
-                            <li>1. Differentiate physiological vs therapeutic data lanes.</li>
-                            <li>2. Build AI triage before human escalation.</li>
-                            <li>3. Operationalize CPT, POS, and modifier hygiene.</li>
-                            <li>4. Engineer EDI claims for first-pass payment.</li>
-                            <li>5. Use denial telemetry as product feedback.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="varieties" class="mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-            <div class="mb-8">
-                <h2 class="text-3xl font-bold text-slate-900">1) Expanding the Varieties: RPM vs RTM</h2>
-                <p class="mt-3 text-lg text-slate-600 max-w-4xl">
-                    The governing distinction is biometric internal metrics (RPM) versus therapeutic, adherence, and behavioral response data (RTM). Both can coexist in one organization, but each track has separate device logic, staffing expectations, and billing controls.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm">
-                    <h3 class="text-2xl font-bold text-blue-900 mb-4">A. Remote Patient Monitoring (RPM)</h3>
-                    <p class="text-slate-600 mb-5">RPM captures autonomous physiological data. In mature programs, devices should transmit automatically (often cellular) with minimal patient data-entry burden.</p>
-                    <ul class="space-y-3 text-slate-700 text-sm">
-                        <li><strong>Cardiovascular RPM:</strong> cellular BP cuffs and continuous EKG patches for hypertension and CHF risk drift.</li>
-                        <li><strong>Metabolic RPM:</strong> CGMs for diabetes with high/low excursion signaling.</li>
-                        <li><strong>Respiratory RPM:</strong> connected pulse oximeters for COPD and sleep-related respiratory monitoring.</li>
-                        <li><strong>Bariatric/Fluid RPM:</strong> smart weight scales for early fluid-retention detection in CHF populations.</li>
-                    </ul>
-                </div>
-
-                <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm">
-                    <h3 class="text-2xl font-bold text-blue-900 mb-4">B. Remote Therapeutic Monitoring (RTM)</h3>
-                    <p class="text-slate-600 mb-5">RTM captures non-physiological therapy-response data and allows subjective reporting. It is commonly integrated by PT, OT, respiratory therapy, and behavioral health teams.</p>
-                    <ul class="space-y-3 text-slate-700 text-sm">
-                        <li><strong>MSK RTM:</strong> smart braces and computer-vision motion apps for pain, ROM, and home-exercise adherence.</li>
-                        <li><strong>Respiratory RTM:</strong> smart inhalers and digital spirometers for rescue vs maintenance use and forced expiratory trends.</li>
-                        <li><strong>CBT RTM:</strong> digital mood logs, medication compliance markers, and psychiatric therapy response tracking.</li>
-                        <li><strong>Engagement RTM:</strong> software-led adherence pathways with documented communication loops.</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <section id="executive-map" class="mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-            <div class="mb-8">
-                <h2 class="text-3xl font-bold text-slate-900">2) Executive Map: The Digital Health Thread</h2>
-                <p class="mt-3 text-lg text-slate-600 max-w-4xl">A single chain connects endpoint devices, intelligence filtering, clinical intervention, and U.S. reimbursement mechanics.</p>
-            </div>
-            <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm">
-                <pre class="mini-code">THE PATIENT ENDPOINT
-       |
-       +-- RPM TRACK (physiological)
-       |     - BP cuffs, CGMs, smart scales
-       |     - Objective biometrics
-       |
-       +-- RTM TRACK (therapeutic / behavioral)
-             - ROM sensors, inhaler adherence, CBT logs
-             - Pain, adherence, response signals
-
-Both lanes -> Cellular / Cloud Pipeline -> AI INTELLIGENCE HUB
-   - Artifact suppression / false alarm triage
-   - Baseline deviation detection
-
-AI outputs split into:
-   1) Continuous Virtual Hub (immediate intervention)
-      - Virtual nurses / CNAs / urgent escalation
-   2) Clinical Practice Workflow (longitudinal care)
-      - MDs, PT/OT, behavioral or respiratory care updates
-
-Then -> US FINANCIAL REVENUE LAYER
-   - RPM CPT lane: 99453 / 99454 / 99457
-   - RTM CPT lane: 98975 / 98976/98977 / 98980
-   - Institutional ambient lane: facility contracts, waiver pathways, risk-reduction economics</pre>
-            </div>
-        </section>
-
-        <section id="architecture" class="mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-            <div class="mb-8">
-                <h2 class="text-3xl font-bold text-slate-900">3) Deep-Dive Architecture Matrix</h2>
-                <p class="mt-3 text-lg text-slate-600 max-w-4xl">Designing remote monitoring as a vendor platform requires domain separation across patient profiles, workforce, billing path, and regulatory supervision models.</p>
-            </div>
-
-            <div class="overflow-x-auto bg-white border border-slate-200 rounded-2xl shadow-sm">
-                <table class="w-full text-sm matrix-table">
-                    <thead class="bg-slate-100 text-slate-700">
-                        <tr>
-                            <th class="p-4 text-left">Domain Segment</th>
-                            <th class="p-4 text-left">Remote Patient Monitoring (RPM)</th>
-                            <th class="p-4 text-left">Remote Therapeutic Monitoring (RTM)</th>
-                            <th class="p-4 text-left">Ambient Safety Monitoring</th>
-                        </tr>
-                    </thead>
-                    <tbody class="text-slate-700">
-                        <tr class="border-t border-slate-200">
-                            <td class="p-4 font-semibold">Primary Audience</td>
-                            <td class="p-4">Chronic disease populations (HTN, Type II DM, CHF).</td>
-                            <td class="p-4">Rehab and therapy populations (post-op MSK, asthma, behavioral health).</td>
-                            <td class="p-4">High-risk seniors (dementia, fall risk, wandering risk).</td>
-                        </tr>
-                        <tr class="border-t border-slate-200 bg-slate-50/70">
-                            <td class="p-4 font-semibold">Data Type</td>
-                            <td class="p-4">Physiological automated biometrics.</td>
-                            <td class="p-4">Therapeutic and adherence signals with subjective elements.</td>
-                            <td class="p-4">Spatial and behavioral anomaly detection.</td>
-                        </tr>
-                        <tr class="border-t border-slate-200">
-                            <td class="p-4 font-semibold">Primary Devices</td>
-                            <td class="p-4">Cellular BP, CGM, pulse ox, weight scale.</td>
-                            <td class="p-4">Smart inhalers, ROM apps, CBT trackers.</td>
-                            <td class="p-4">Computer vision, radar/lidar arrays, pressure pads.</td>
-                        </tr>
-                        <tr class="border-t border-slate-200 bg-slate-50/70">
-                            <td class="p-4 font-semibold">Clinical Workforce</td>
-                            <td class="p-4">MD, DO, NP, PA oversight with monitoring staff.</td>
-                            <td class="p-4">PT, OT, speech/respiratory/behavioral teams.</td>
-                            <td class="p-4">Virtual nurses, monitoring CNAs, facility caregivers.</td>
-                        </tr>
-                        <tr class="border-t border-slate-200">
-                            <td class="p-4 font-semibold">Core Value</td>
-                            <td class="p-4">Prevent acute exacerbation and readmissions.</td>
-                            <td class="p-4">Improve therapy adherence and treatment response.</td>
-                            <td class="p-4">Prevent immediate injury during unstaffed periods.</td>
-                        </tr>
-                        <tr class="border-t border-slate-200 bg-slate-50/70">
-                            <td class="p-4 font-semibold">Financial Path</td>
-                            <td class="p-4">CPT 99453 / 99454 / 99457 (+ time extensions where eligible).</td>
-                            <td class="p-4">CPT 98975 / 98976 / 98977 / 98980 (+ related management extensions).</td>
-                            <td class="p-4">B2B facility contracts, liability reduction economics, waiver structures.</td>
-                        </tr>
-                        <tr class="border-t border-slate-200">
-                            <td class="p-4 font-semibold">Supervision Rule</td>
-                            <td class="p-4">General supervision pathways (program-specific payer checks required).</td>
-                            <td class="p-4">Direct supervision expectations are typically tighter than RPM.</td>
-                            <td class="p-4">HIPAA, state consent, LTC operations and facility governance.</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-
-        <section id="lifecycle" class="mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-            <div class="mb-8">
-                <h2 class="text-3xl font-bold text-slate-900">4) Structured Delivery Lifecycle</h2>
-                <p class="mt-3 text-lg text-slate-600 max-w-4xl">Remote monitoring profitability comes from consistency in enrollment, transmission-day qualification, triage quality, and documented intervention time.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-                <div class="bg-white p-6 rounded-xl border border-slate-200"><h3 class="text-lg font-bold text-slate-900 mb-2">Enrollment</h3><p class="text-sm text-slate-600">Provider prescribes RPM/RTM/ambient mechanism. Device is provisioned and shipped or installed preconfigured (setup lane aligned with 99453/98975 workflows).</p></div>
-                <div class="bg-white p-6 rounded-xl border border-slate-200"><h3 class="text-lg font-bold text-slate-900 mb-2">Transmission</h3><p class="text-sm text-slate-600">Data is captured passively or actively. Many reimbursement pathways require transmission thresholds (commonly 16 days within a rolling 30-day cycle), with new short-window evolutions emerging in 2026 policy updates.</p></div>
-                <div class="bg-white p-6 rounded-xl border border-slate-200"><h3 class="text-lg font-bold text-slate-900 mb-2">Triage</h3><p class="text-sm text-slate-600">AI logic suppresses noise and artifacts before routing to clinicians, reducing alert fatigue and preserving workforce attention for actionable exceptions.</p></div>
-                <div class="bg-white p-6 rounded-xl border border-slate-200"><h3 class="text-lg font-bold text-slate-900 mb-2">Intervention</h3><p class="text-sm text-slate-600">Qualified staff initiates real interactive communication and care adjustment loops (phone/video or approved real-time modalities) and documents management time accurately.</p></div>
-            </div>
-
-            <div class="mt-8 bg-white p-7 rounded-2xl border border-slate-200 shadow-sm">
-                <h3 class="text-2xl font-bold text-slate-900 mb-4">Critical Modifiers and Place of Service (POS)</h3>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-700">
-                    <div class="bg-slate-50 p-5 rounded-lg border border-slate-200">
-                        <p><strong>POS 11 (Office):</strong> common when provider supervisory function is office-based.</p>
-                        <p class="mt-2"><strong>POS 02 / 10:</strong> used when the management interaction is billed as telehealth context (other site vs patient home).</p>
-                    </div>
-                    <div class="bg-slate-50 p-5 rounded-lg border border-slate-200">
-                        <p><strong>Modifier 95:</strong> synchronous telemedicine indicator where required.</p>
-                        <p class="mt-2"><strong>Modifier 25:</strong> supports distinct E/M service billing in same cycle when separately identifiable.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="billing" class="mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-            <div class="mb-8">
-                <h2 class="text-3xl font-bold text-slate-900">5) Billing Policy, Guidelines, and 2026 Trends</h2>
-                <p class="mt-3 text-lg text-slate-600 max-w-4xl">Policy change is active. Vendors need rule engines that can update without rewriting core workflow each quarter.</p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm">
-                    <h3 class="text-xl font-bold text-blue-900 mb-4">High-Impact Policy Signals</h3>
-                    <ul class="space-y-3 text-sm text-slate-700">
-                        <li><strong>16-day bottleneck evolution:</strong> 2026 updates introduce partial-window pathways (2-15 day constructs in some new code families), reducing total revenue loss when full-day thresholds are missed.</li>
-                        <li><strong>Interactive communication standard:</strong> monthly management codes require at least one live interactive communication; passive messaging alone is typically insufficient.</li>
-                        <li><strong>Concurrent billing controls:</strong> RPM and RTM device-supply combinations on the same patient month are restricted in many scenarios; coordinate with CCM/TCM logic carefully.</li>
-                        <li><strong>Hospital-at-Home economics:</strong> ambient and virtual ward models may route through waiver/DRG structures instead of classic outpatient CPT alone.</li>
-                    </ul>
-                </div>
-
-                <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm">
-                    <h3 class="text-xl font-bold text-blue-900 mb-4">Operating Consequences for Vendors</h3>
-                    <ul class="space-y-3 text-sm text-slate-700">
-                        <li>Build payer-specific, date-versioned billing logic tables.</li>
-                        <li>Require transmission-day telemetry as a first-class product metric.</li>
-                        <li>Enforce communication-proof capture (who, when, duration, modality).</li>
-                        <li>Prevent duplicate setup/supply events across rolling windows.</li>
-                        <li>Separate CPT lane orchestration from institutional waiver contracts.</li>
-                    </ul>
-                    <p class="text-xs text-slate-500 mt-4">Implementation note: always validate final billing behavior against current CMS releases, MAC guidance, and contracted payer policy at go-live.</p>
-                </div>
-            </div>
-
-            <div class="mt-10 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-                <h3 class="text-xl font-bold text-slate-900 mb-4">Denial Trends to Engineer Against</h3>
-                <div class="overflow-x-auto">
-                    <table class="w-full text-sm">
-                        <thead class="bg-slate-100">
-                            <tr>
-                                <th class="p-3 text-left">CAS / Adjustment Signal</th>
-                                <th class="p-3 text-left">Root Cause Pattern</th>
-                                <th class="p-3 text-left">Prevention Control</th>
-                            </tr>
-                        </thead>
-                        <tbody class="text-slate-700">
-                            <tr class="border-t border-slate-200">
-                                <td class="p-3 font-semibold">CO-11</td>
-                                <td class="p-3">Diagnosis inconsistent with procedure (e.g., vague or non-supportive ICD for monitored service).</td>
-                                <td class="p-3">Diagnosis guardrails with CPT-compatible chronic/acute mappings at claim-build time.</td>
-                            </tr>
-                            <tr class="border-t border-slate-200 bg-slate-50">
-                                <td class="p-3 font-semibold">CO-151</td>
-                                <td class="p-3">Submitted utilization not supported (duplicate setup, supply over-frequency, or period overlap).</td>
-                                <td class="p-3">Rolling 30-day utilization lockout logic and event idempotency checks.</td>
-                            </tr>
-                            <tr class="border-t border-slate-200">
-                                <td class="p-3 font-semibold">CO-97</td>
-                                <td class="p-3">Service included in another service due to modifier or concurrent-service collision.</td>
-                                <td class="p-3">Modifier governance, cross-specialty billing reconciliation, and E/M coexistence rules.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-        <section id="care-management" class="mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-            <div class="mb-8">
-                <h2 class="text-3xl font-bold text-slate-900">6) CCM, PCM, TCM, and Other Care Management Services</h2>
-                <p class="mt-3 text-lg text-slate-600 max-w-4xl">Remote monitoring programs perform best when they are embedded inside broader care-management billing architecture. The table below adds national 2026 RVU context for planning, staffing, and margin modeling.</p>
-            </div>
-
-            <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm">
-                <h3 class="text-xl font-bold text-blue-900 mb-4">2026 RVU Map (CMS PPRRVU2026 Jan, non-QPP national file)</h3>
-                <div class="overflow-x-auto">
-                    <table class="w-full text-sm">
-                        <thead class="bg-slate-100">
-                            <tr>
-                                <th class="p-3 text-left">Service Family</th>
-                                <th class="p-3 text-left">Codes</th>
-                                <th class="p-3 text-left">Operational Trigger</th>
-                                <th class="p-3 text-left">Total RVU (Non-Fac / Fac)</th>
-                            </tr>
-                        </thead>
-                        <tbody class="text-slate-700">
-                            <tr class="border-t border-slate-200">
-                                <td class="p-3 font-semibold">RPM Treatment Mgmt</td>
-                                <td class="p-3">99457 / 99458</td>
-                                <td class="p-3">Interactive communication + monthly treatment management time.</td>
-                                <td class="p-3">1.55 / 0.79 ; 1.24 / 0.79</td>
-                            </tr>
-                            <tr class="border-t border-slate-200 bg-slate-50">
-                                <td class="p-3 font-semibold">RTM Treatment Mgmt</td>
-                                <td class="p-3">98980 / 98981</td>
-                                <td class="p-3">Therapeutic monitoring communication and management time.</td>
-                                <td class="p-3">1.62 / 0.77 ; 1.24 / 0.76</td>
-                            </tr>
-                            <tr class="border-t border-slate-200">
-                                <td class="p-3 font-semibold">CCM (staff)</td>
-                                <td class="p-3">99490 / +99439</td>
-                                <td class="p-3">Multiple chronic conditions, care plan, monthly staff-directed time.</td>
-                                <td class="p-3">1.98 / 1.31 ; 1.51 / 0.92</td>
-                            </tr>
-                            <tr class="border-t border-slate-200 bg-slate-50">
-                                <td class="p-3 font-semibold">CCM (physician/QHP)</td>
-                                <td class="p-3">99491 / +99437</td>
-                                <td class="p-3">Personally performed practitioner time thresholds.</td>
-                                <td class="p-3">2.67 / 1.96 ; 1.89 / 1.31</td>
-                            </tr>
-                            <tr class="border-t border-slate-200">
-                                <td class="p-3 font-semibold">Complex CCM</td>
-                                <td class="p-3">99487 / +99489</td>
-                                <td class="p-3">Moderate/high complexity MDM + expanded monthly care-management work.</td>
-                                <td class="p-3">4.32 / 2.37 ; 2.34 / 1.31</td>
-                            </tr>
-                            <tr class="border-t border-slate-200 bg-slate-50">
-                                <td class="p-3 font-semibold">PCM</td>
-                                <td class="p-3">99424, 99425, 99426, 99427</td>
-                                <td class="p-3">Single high-risk chronic condition with focused monthly management.</td>
-                                <td class="p-3">Range: 1.62–2.62 non-fac; 0.94–1.94 fac</td>
-                            </tr>
-                            <tr class="border-t border-slate-200">
-                                <td class="p-3 font-semibold">TCM</td>
-                                <td class="p-3">99495 / 99496</td>
-                                <td class="p-3">Post-discharge 30-day transition period + required timelines.</td>
-                                <td class="p-3">6.59 / 3.66 ; 8.94 / 4.98</td>
-                            </tr>
-                            <tr class="border-t border-slate-200 bg-slate-50">
-                                <td class="p-3 font-semibold">BHI / CoCM</td>
-                                <td class="p-3">99484, 99492, 99493, 99494</td>
-                                <td class="p-3">Behavioral health integration and collaborative care management.</td>
-                                <td class="p-3">1.72, 4.80, 4.34, 1.84 (non-fac)</td>
-                            </tr>
-                            <tr class="border-t border-slate-200">
-                                <td class="p-3 font-semibold">APCM / PIN / CHI / CPM</td>
-                                <td class="p-3">G0556-58, G0023-24, G0019-22, G3002-03</td>
-                                <td class="p-3">Advanced primary care, principal illness navigation, SDOH/community health integration, chronic pain mgmt.</td>
-                                <td class="p-3">Non-fac range: 0.49–3.51</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-                <p class="text-xs text-slate-500 mt-4">RVU reference source: CMS 2026 National Physician Fee Schedule Relative Value File (January release, non-QPP), conversion factor field shown as 33.4009 in-file. Locality, MPFS status indicators, and payer edits still control actual payment.</p>
-            </div>
-
-            <div class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-                    <h3 class="text-xl font-bold text-slate-900 mb-3">Billing Guidelines That Affect Stack Design</h3>
-                    <ul class="space-y-2 text-sm text-slate-700">
-                        <li>At least one live interactive communication is expected for RPM/RTM treatment-management codes in the month.</li>
-                        <li>RPM and RTM generally are not billed together for the same patient in the same 30-day period.</li>
-                        <li>RPM/RTM can coexist with CCM, PCM, TCM, and BHI service families only if time and effort are not double counted.</li>
-                        <li>TCM requires communication within 2 business days and a face-to-face visit within 14 days (99495) or 7 days (99496), with required MDM level.</li>
-                        <li>Only one practitioner may bill RPM per patient in a 30-day period under standard Medicare guidance.</li>
-                    </ul>
-                </div>
-                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-                    <h3 class="text-xl font-bold text-slate-900 mb-3">Engineering Requirements</h3>
-                    <ul class="space-y-2 text-sm text-slate-700">
-                        <li>Maintain code-family exclusivity matrix (RPM vs RTM vs PCM/CCM overlaps).</li>
-                        <li>Track clock ownership by service family to prevent time collisions in monthly claims.</li>
-                        <li>Enforce workflow checkpoints for TCM timing events and discharge-source qualification.</li>
-                        <li>Emit claim-time warnings for missing communication evidence or unsupported chronic-condition linkage.</li>
-                        <li>Version all code rules by effective date, MAC jurisdiction, and payer contract id.</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <section id="regulatory" class="mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-            <div class="mb-8">
-                <h2 class="text-3xl font-bold text-slate-900">7) NCD/LCD, CMS, and Regulator Governance</h2>
-                <p class="mt-3 text-lg text-slate-600 max-w-4xl">Coverage and payment are distinct decisions. Build your policy engine to evaluate national policy first (NCD), then MAC-level local policy (LCD and Billing/Coding Articles), then contract-specific edits.</p>
-            </div>
-
-            <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 text-sm text-slate-700">
-                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
-                        <h3 class="text-lg font-bold text-slate-900 mb-3">Coverage Decision Ladder</h3>
-                        <ul class="space-y-2">
-                            <li><strong>NCD (CMS national):</strong> binding national coverage decisions across contractors.</li>
-                            <li><strong>LCD (MAC local):</strong> jurisdiction-specific reasonable-and-necessary coverage determinations.</li>
-                            <li><strong>Billing & Coding Articles:</strong> code pairings and documentation refinements paired with LCD intent.</li>
-                            <li><strong>Payer contract overlays:</strong> MA/commercial plan edits and prior-auth constraints.</li>
-                        </ul>
-                    </div>
-                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
-                        <h3 class="text-lg font-bold text-slate-900 mb-3">Regulatory Stakeholders to Model</h3>
-                        <ul class="space-y-2">
-                            <li><strong>CMS:</strong> MPFS rules, manuals, MLN guidance, coverage process.</li>
-                            <li><strong>MACs:</strong> LCDs and claims processing expectations by jurisdiction.</li>
-                            <li><strong>HHS OIG:</strong> fraud, waste, and abuse oversight focus areas (including remote monitoring).</li>
-                            <li><strong>HHS OCR:</strong> HIPAA privacy/security enforcement.</li>
-                            <li><strong>FDA:</strong> medical-device definition and device-regulated product pathways.</li>
-                        </ul>
-                    </div>
-                </div>
-                <p class="text-xs text-slate-500 mt-5">Governance design pattern: policy parser -> effective-date ruleset -> code+diagnosis validation -> claim scrubber -> denial telemetry loop -> monthly policy refresh cadence.</p>
-            </div>
-        </section>
-
-        <section id="edi" class="mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-            <div class="mb-8">
-                <h2 class="text-3xl font-bold text-slate-900">8) EDI Architecture: 837P, 837I, and 835 Mapping</h2>
-                <p class="mt-3 text-lg text-slate-600 max-w-4xl">The difference between high denial rates and predictable cash often lives in loop-level EDI precision.</p>
-            </div>
-
-            <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
-                        <h3 class="text-lg font-bold text-slate-900 mb-3">A. 837P (Professional)</h3>
-                        <ul class="space-y-2 text-sm text-slate-700">
-                            <li><strong>Loop 2000A:</strong> PRV taxonomy + NM1 billing NPI (NM109).</li>
-                            <li><strong>Loop 2000B:</strong> subscriber/patient via SBR sequencing.</li>
-                            <li><strong>Loop 2300:</strong> CLM charge + HI diagnosis stack.</li>
-                            <li><strong>Loop 2400:</strong> SV1 carries CPT/HCPCS and modifiers; DTP anchors measurement window/time completion.</li>
-                        </ul>
-                    </div>
-                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
-                        <h3 class="text-lg font-bold text-slate-900 mb-3">B. 837I (Institutional)</h3>
-                        <ul class="space-y-2 text-sm text-slate-700">
-                            <li><strong>Loop 2300:</strong> CL1 admission/source context for virtual-ward patterns.</li>
-                            <li><strong>Loop 2400:</strong> SV2 emphasizes revenue-code constructs and institutional service lines.</li>
-                            <li><strong>Revenue families:</strong> room/board and telemedicine-linked pathways can apply depending on institutional model.</li>
-                        </ul>
-                    </div>
-                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
-                        <h3 class="text-lg font-bold text-slate-900 mb-3">C. 835 (ERA / Payment Response)</h3>
-                        <ul class="space-y-2 text-sm text-slate-700">
-                            <li><strong>Loop 2100 CLP:</strong> patient control, billed amount, paid amount.</li>
-                            <li><strong>Loop 2110 CAS:</strong> denial and adjustment reason detail.</li>
-                            <li><strong>Use pattern:</strong> denial-code telemetry should auto-feed product and QA backlog.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="mt-6">
-                    <h3 class="text-xl font-bold text-slate-900 mb-3">Claims-Grade Implementation Controls</h3>
-                    <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-slate-700">
-                        <li class="bg-blue-50 border border-blue-100 p-3 rounded-lg">Strict ICD-to-CPT compatibility engine before 837 generation.</li>
-                        <li class="bg-blue-50 border border-blue-100 p-3 rounded-lg">Automated rolling-window eligibility checker for setup/supply/service-line frequency.</li>
-                        <li class="bg-blue-50 border border-blue-100 p-3 rounded-lg">Modifier decision graph with auditable reasoning trail.</li>
-                        <li class="bg-blue-50 border border-blue-100 p-3 rounded-lg">Claim scrubber with payer-specific edit packs and MAC-region overrides.</li>
-                        <li class="bg-blue-50 border border-blue-100 p-3 rounded-lg">835 ingestion with CAS root-cause dashboard and resubmission workqueues.</li>
-                        <li class="bg-blue-50 border border-blue-100 p-3 rounded-lg">Monthly closed-loop governance: denial learnings feed enrollment and documentation SOP changes.</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <section id="authority" class="mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
-                <h2 class="text-3xl font-bold text-slate-900 mb-4">9) Authority, Trust, and Governance Layer</h2>
-                <p class="text-slate-600 mb-4">This blueprint is designed for practice-management and technology transformation teams building remote monitoring pipelines in the U.S. healthcare ecosystem.</p>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm text-slate-700">
-                    <div class="bg-slate-50 rounded-xl p-5 border border-slate-200">
-                        <h3 class="text-lg font-bold text-slate-900 mb-2">Governance Requirements</h3>
-                        <ul class="space-y-2">
-                            <li>HIPAA security and access controls across device, cloud, and clearinghouse layers.</li>
-                            <li>Audit-ready supervision, documentation, and communication trail design.</li>
-                            <li>Version-controlled payer policy engines with effective dates.</li>
-                            <li>Clinical safety escalation pathways with defined response SLAs.</li>
-                        </ul>
-                    </div>
-                    <div class="bg-slate-50 rounded-xl p-5 border border-slate-200">
-                        <h3 class="text-lg font-bold text-slate-900 mb-2">Primary Verification Families</h3>
-                        <ul class="space-y-2">
-                            <li>CMS PFS and remote monitoring payment references.</li>
-                            <li>Medicare Claims Processing and Benefit Policy manuals.</li>
-                            <li>MAC local policy guidance and payer bulletins.</li>
-                            <li>CPT/HCPCS/ICD-10 and ANSI X12 EDI implementation specifications.</li>
-                        </ul>
-                    </div>
-                </div>
-                <p class="text-xs text-slate-500 mt-5">Compliance note: this research page supports operational planning and product architecture. Final billing decisions should be validated against active payer contracts, current federal/state policy, and qualified legal/compliance counsel.</p>
-            </div>
-        </section>
-
-        <section id="simulator" class="mt-20 mb-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-            <div class="mb-8">
-                <h2 class="text-3xl font-bold text-slate-900">10) Interactive Financial Impact Simulator</h2>
-                <p class="mt-3 text-lg text-slate-600 max-w-4xl">Model expected annual impact from AI triage efficiency plus revenue-cycle recovery discipline for a remote monitoring vendor.</p>
-            </div>
-
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
-                    <div class="space-y-8">
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <label for="volumeSlider" class="font-medium text-slate-700">Monthly Monitoring Events (Thousands)</label>
-                                <span id="volumeVal" class="font-bold text-blue-700">600k</span>
-                            </div>
-                            <input type="range" id="volumeSlider" min="100" max="3000" value="600" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600" />
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <label for="reductionSlider" class="font-medium text-slate-700">AI Triage Noise Suppression (%)</label>
-                                <span id="reductionVal" class="font-bold text-blue-700">45%</span>
-                            </div>
-                            <input type="range" id="reductionSlider" min="10" max="85" value="45" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600" />
-                            <p class="text-xs text-slate-500 mt-2">Estimated percentage of non-actionable events filtered before human review.</p>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <label for="rcmSlider" class="font-medium text-slate-700">RCM Recovery Improvement (%)</label>
-                                <span id="rcmVal" class="font-bold text-blue-700">6%</span>
-                            </div>
-                            <input type="range" id="rcmSlider" min="1" max="18" value="6" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600" />
-                            <p class="text-xs text-slate-500 mt-2">Assumed recovery of previously delayed/lost revenue from better coding, documentation, and claim-scrub controls.</p>
-                        </div>
-                    </div>
-
-                    <div class="bg-slate-50 rounded-xl p-8 border border-slate-200 flex flex-col justify-center">
-                        <h3 class="text-lg font-bold text-slate-800 mb-6 border-b border-slate-200 pb-2">Projected Annual Impact</h3>
-                        <div class="space-y-6">
-                            <div>
-                                <p class="text-sm text-slate-500 uppercase tracking-wider font-semibold">Labor Savings (Triage)</p>
-                                <p id="outSavings" class="text-4xl font-extrabold text-emerald-600 mt-1">$0</p>
-                                <p class="text-xs text-slate-500 mt-1">Using estimated $0.18 labor cost per human-reviewed event.</p>
-                            </div>
-                            <div>
-                                <p class="text-sm text-slate-500 uppercase tracking-wider font-semibold">Revenue Recovered (RCM)</p>
-                                <p id="outRcm" class="text-3xl font-bold text-blue-700 mt-1">$0</p>
-                                <p class="text-xs text-slate-500 mt-1">Modeled from annualized revenue index tied to event volume.</p>
-                            </div>
-                            <div class="pt-4 border-t border-slate-200">
-                                <p class="text-sm text-slate-800 uppercase tracking-wider font-bold">Total Annual Margin Uplift</p>
-                                <p id="outTotal" class="text-4xl font-black text-slate-900 mt-1">$0</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="charts" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-            <div class="mb-8">
-                <h2 class="text-3xl font-bold text-slate-900">11) Operational Signal Visuals</h2>
-                <p class="mt-3 text-lg text-slate-600 max-w-4xl">Two practical signals for executive teams: scaling economics and event composition.</p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-                    <h3 class="text-center font-semibold text-slate-700 mb-4">Margin Compression vs Optimized Pipeline</h3>
-                    <div class="chart-container"><canvas id="growthChart"></canvas></div>
-                </div>
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-                    <h3 class="text-center font-semibold text-slate-700 mb-4">Typical Event Distribution</h3>
-                    <div class="chart-container" style="height:300px;"><canvas id="alertChart"></canvas></div>
-                </div>
-            </div>
-        </section>
-
-        <section id="build-path" class="mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-            <div class="mb-8 text-center">
-                <h2 class="text-3xl font-bold text-slate-900">12) Build Path for Vendor Integration</h2>
-                <p class="mt-3 text-lg text-slate-600 max-w-4xl mx-auto">A staged transformation map for U.S. healthcare practices and remote-monitoring technology vendors.</p>
-            </div>
-
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                <div class="flex border-b border-slate-200 bg-slate-50/70">
-                    <button class="tab-btn active flex-1 py-4 px-4 text-sm font-medium text-slate-500 hover:text-slate-700" data-target="tab-operating">Operating Stack</button>
-                    <button class="tab-btn flex-1 py-4 px-4 text-sm font-medium text-slate-500 hover:text-slate-700 border-l border-slate-200" data-target="tab-billing">Billing Stack</button>
-                    <button class="tab-btn flex-1 py-4 px-4 text-sm font-medium text-slate-500 hover:text-slate-700 border-l border-slate-200" data-target="tab-data">Data/EDI Stack</button>
-                </div>
-
-                <div class="p-8">
-                    <div id="tab-operating" class="tab-pane">
-                        <h3 class="text-2xl font-bold text-slate-900 mb-4">Clinical and Operational Stack</h3>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-700">
-                            <div class="bg-slate-50 p-5 rounded-lg border border-slate-200"><strong>Phase 1:</strong> Define service catalog by RPM, RTM, and ambient pathways with workflow ownership by role.</div>
-                            <div class="bg-slate-50 p-5 rounded-lg border border-slate-200"><strong>Phase 2:</strong> Launch patient/provider onboarding workflows with device logistics and consent artifacts.</div>
-                            <div class="bg-slate-50 p-5 rounded-lg border border-slate-200"><strong>Phase 3:</strong> Implement triage tiers and escalation SLAs for immediate vs longitudinal events.</div>
-                            <div class="bg-slate-50 p-5 rounded-lg border border-slate-200"><strong>Phase 4:</strong> Build QA governance loops for staffing, documentation quality, and intervention proof.</div>
-                        </div>
-                    </div>
-
-                    <div id="tab-billing" class="tab-pane hidden">
-                        <h3 class="text-2xl font-bold text-slate-900 mb-4">Revenue Cycle and Policy Stack</h3>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-700">
-                            <div class="bg-slate-50 p-5 rounded-lg border border-slate-200"><strong>Code Intelligence:</strong> CPT eligibility tables, ICD compatibility, POS/modifier decision logic, and frequency caps.</div>
-                            <div class="bg-slate-50 p-5 rounded-lg border border-slate-200"><strong>Policy Versioning:</strong> date-effective payer rule packs for CMS/MAC/commercial differences.</div>
-                            <div class="bg-slate-50 p-5 rounded-lg border border-slate-200"><strong>Concurrency Controls:</strong> prevent unsupported RPM+RTM overlap and enforce coexistence rules with CCM/TCM.</div>
-                            <div class="bg-slate-50 p-5 rounded-lg border border-slate-200"><strong>Denial Orchestration:</strong> CAS-driven queues, correction templates, and appeal packet automation.</div>
-                        </div>
-                    </div>
-
-                    <div id="tab-data" class="tab-pane hidden">
-                        <h3 class="text-2xl font-bold text-slate-900 mb-4">Data Engineering and EDI Stack</h3>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-700">
-                            <div class="bg-slate-50 p-5 rounded-lg border border-slate-200"><strong>Ingestion Layer:</strong> normalize device telemetry, engagement logs, and intervention events into one patient timeline.</div>
-                            <div class="bg-slate-50 p-5 rounded-lg border border-slate-200"><strong>Claim Composer:</strong> transform qualified events into 837-ready structures with loop-level validation.</div>
-                            <div class="bg-slate-50 p-5 rounded-lg border border-slate-200"><strong>Remit Intelligence:</strong> parse 835 CLP/CAS and track payer behavior by code, provider, and diagnosis cluster.</div>
-                            <div class="bg-slate-50 p-5 rounded-lg border border-slate-200"><strong>Executive Layer:</strong> KPI panels for clean claim rate, denied dollars, AR aging, and recovery velocity.</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="publication-standards" class="mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
-                <h2 class="text-3xl font-bold text-slate-900 mb-4">13) International Publication Standards and Academic Outcomes</h2>
-                <p class="text-slate-600 mb-5">For institutions using this blueprint as publishable research direction, the following are readiness targets for manuscript quality and governance. They are not a claim of current indexation, accreditation, or guaranteed acceptance.</p>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-700">
-                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
-                        <h3 class="text-lg font-bold text-slate-900 mb-2">1) Indexing, Impact, and Ethics</h3>
-                        <ul class="space-y-2">
-                            <li>Target journals indexed in Web of Science core collections: SCIE, SSCI, or AHCI.</li>
-                            <li>Track active Clarivate Journal Citation Indicator (JCI) and/or Impact Factor (IF) status where applicable.</li>
-                            <li>Apply a COPE-aligned ethics policy for plagiarism checks, data-integrity controls, correction protocols, and retraction governance.</li>
-                        </ul>
-                    </div>
-                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
-                        <h3 class="text-lg font-bold text-slate-900 mb-2">2) Editorial Diversity Benchmarks</h3>
-                        <ul class="space-y-2">
-                            <li>At least 25% international authorship per volume.</li>
-                            <li>Editors, co-editors, and editorial-board members are prohibited from publishing their own research in the same journal governance cycle.</li>
-                            <li>Maximum 20% self-institutional publication share per issue.</li>
-                        </ul>
-                    </div>
-                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
-                        <h3 class="text-lg font-bold text-slate-900 mb-2">3) Volume and Output Controls</h3>
-                        <ul class="space-y-2">
-                            <li>Minimum 5 articles per issue to sustain valid issue-level academic volume.</li>
-                            <li>One-article-per-author cap per issue, regardless of principal/corresponding/co-author position.</li>
-                        </ul>
-                    </div>
-                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
-                        <h3 class="text-lg font-bold text-slate-900 mb-2">4) Strategic Academic Outcomes</h3>
-                        <ul class="space-y-2">
-                            <li>Can support terminal benchmark needs for PhD graduation pathways where indexed publication evidence is required.</li>
-                            <li>Supports tenure, senior appointment, and promotion evaluation frameworks.</li>
-                            <li>Can support approved research-supervisor eligibility and retention reviews.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-                <section id="citations" class="mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
-                <h2 class="text-3xl font-bold text-slate-900 mb-4">Selected Scholarly and Policy Citations</h2>
-                <p class="text-slate-600 mb-5">Curated external references supporting this research direction.</p>
-                <ul class="space-y-2 text-sm text-slate-700">
-                    <li>Vegesna A, Tran M, Angelaccio M, Arcona S. <em>Remote Patient Monitoring via Non-Invasive Digital Technologies: A Systematic Review.</em> Telemed J E Health. 2017;23(1):3-17. DOI: <a class="text-blue-700 hover:underline" href="https://doi.org/10.1089/tmj.2016.0051" target="_blank">10.1089/tmj.2016.0051</a></li>
-                    <li>de Farias FAC, Dagostini CM, Bicca YA, Falavigna VF, Falavigna A. <em>Remote Patient Monitoring: A Systematic Review.</em> Telemed J E Health. 2020;26(5):576-583. DOI: <a class="text-blue-700 hover:underline" href="https://doi.org/10.1089/tmj.2019.0066" target="_blank">10.1089/tmj.2019.0066</a></li>
-                    <li>Tan SY, Sumner J, Wang Y, et al. <em>A systematic review of the impacts of remote patient monitoring interventions on safety, adherence, quality-of-life and cost-related outcomes.</em> npj Digit Med. 2024;7:192. DOI: <a class="text-blue-700 hover:underline" href="https://doi.org/10.1038/s41746-024-01182-w" target="_blank">10.1038/s41746-024-01182-w</a></li>
-                    <li>Ong MK, Romano PS, Edgington S, et al. <em>Effectiveness of Remote Patient Monitoring After Discharge of Hospitalized Patients With Heart Failure (BEAT-HF).</em> JAMA Intern Med. 2016;176(3):310-318. DOI: <a class="text-blue-700 hover:underline" href="https://doi.org/10.1001/jamainternmed.2015.7712" target="_blank">10.1001/jamainternmed.2015.7712</a></li>
-                    <li>Taylor ML, Thomas EE, Snoswell CL, et al. <em>Economic Evaluations of Remote Patient Monitoring for Chronic Disease: A Systematic Review.</em> Value Health. 2022. DOI: <a class="text-blue-700 hover:underline" href="https://doi.org/10.1016/j.jval.2021.12.001" target="_blank">10.1016/j.jval.2021.12.001</a></li>
-                    <li>CMS. <em>Telehealth & Remote Monitoring (MLN901705, Dec 2025).</em> <a class="text-blue-700 hover:underline" href="https://www.cms.gov/files/document/mln901705-telehealth-remote-patient-monitoring.pdf" target="_blank">Official CMS booklet</a></li>
-                    <li>CMS. <em>Chronic Care Management Services (MLN909188, Jun 2025).</em> <a class="text-blue-700 hover:underline" href="https://www.cms.gov/outreach-and-education/medicare-learning-network-mln/mlnproducts/downloads/chroniccaremanagement.pdf" target="_blank">Official CMS booklet</a></li>
-                    <li>CMS. <em>Transitional Care Management Services (MLN908628, Aug 2025).</em> <a class="text-blue-700 hover:underline" href="https://www.cms.gov/files/document/mln908628-transitional-care-management-services.pdf" target="_blank">Official CMS booklet</a></li>
-                </ul>
-            </div>
-        </section>
-        <section id="copyright-credits" class="mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
-                <h2 class="text-3xl font-bold text-slate-900 mb-4">Code-Set Copyright, Credits, and Compliance Notice</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-700">
-                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
-                        <h3 class="text-lg font-bold text-slate-900 mb-2">Ownership Clarification</h3>
-                        <ul class="space-y-2">
-                            <li><strong>CPT codes:</strong> copyright American Medical Association (AMA), all rights reserved.</li>
-                            <li><strong>HCPCS Level II:</strong> maintained by CMS (D-codes maintained by the American Dental Association).</li>
-                            <li><strong>ICD-10-CM:</strong> U.S. clinical modification used under HIPAA transactions.</li>
-                            <li><strong>AAPC:</strong> major education/certification body in coding, but not owner of CPT code copyrights.</li>
-                        </ul>
-                    </div>
-                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
-                        <h3 class="text-lg font-bold text-slate-900 mb-2">Primary Public Sources Used</h3>
-                        <ul class="space-y-2">
-                            <li><a class="text-blue-700 hover:underline" href="https://www.cms.gov/files/zip/rvu26a-updated-12-29-2025.zip" target="_blank">CMS 2026 RVU File (January release)</a></li>
-                            <li><a class="text-blue-700 hover:underline" href="https://www.cms.gov/outreach-and-education/medicare-learning-network-mln/mlnproducts/downloads/chroniccaremanagement.pdf" target="_blank">CMS MLN: Chronic Care Management</a></li>
-                            <li><a class="text-blue-700 hover:underline" href="https://www.cms.gov/files/document/mln908628-transitional-care-management-services.pdf" target="_blank">CMS MLN: Transitional Care Management</a></li>
-                            <li><a class="text-blue-700 hover:underline" href="https://www.cms.gov/files/document/mln901705-telehealth-remote-patient-monitoring.pdf" target="_blank">CMS MLN: Telehealth & Remote Monitoring</a></li>
-                            <li><a class="text-blue-700 hover:underline" href="https://www.cms.gov/medicare-coverage-database/search.aspx" target="_blank">CMS Medicare Coverage Database (NCD/LCD)</a></li>
-                        </ul>
-                    </div>
-                </div>
-                <p class="text-xs text-slate-500 mt-5">All rates and policy statements here are implementation-planning references. Production billing requires current-date validation across CMS transmittals, MAC bulletins, payer contracts, and legal/compliance review.</p>
-            </div>
-        </section>
-    </main>
-
-    <footer class="bg-slate-900 py-12 border-t border-slate-800 mt-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <p class="text-slate-400 text-sm">
-                Research & Architecture by <a href="https://aftabshaukat.me/" target="_blank" class="text-blue-400 hover:underline">Aftab Shaukat</a><br />
-                Published under Public Research Assets · Last updated: May 27, 2026
-            </p>
-            <p class="text-slate-500 text-xs mt-2">CPT copyright AMA. HCPCS Level II maintained by CMS (D-codes by ADA). MLN, MLN Connects, and MLN Matters are trademarks of HHS. Final billing decisions require active policy verification.</p>
-        </div>
-    </footer>
-    <a href="#top" class="quick-jump" aria-label="Back to top">↑</a>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            Chart.defaults.font.family = "'Inter', sans-serif";
-            Chart.defaults.color = '#64748B';
-
-            const ctxGrowth = document.getElementById('growthChart').getContext('2d');
-            new Chart(ctxGrowth, {
-                type: 'line',
-                data: {
-                    labels: ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5'],
-                    datasets: [
-                        {
-                            label: 'Operating Costs (Legacy Pipeline)',
-                            data: [100, 158, 245, 360, 525],
-                            borderColor: '#EF4444',
-                            backgroundColor: 'rgba(239, 68, 68, 0.1)',
-                            borderWidth: 3,
-                            tension: 0.36,
-                            fill: true
-                        },
-                        {
-                            label: 'Operating Costs (Optimized RPM/RTM/RCM)',
-                            data: [100, 126, 162, 205, 252],
-                            borderColor: '#10B981',
-                            backgroundColor: 'rgba(16, 185, 129, 0.1)',
-                            borderWidth: 3,
-                            tension: 0.36,
-                            fill: true
-                        },
-                        {
-                            label: 'Revenue Capacity',
-                            data: [150, 215, 302, 422, 580],
-                            borderColor: '#2563EB',
-                            borderWidth: 3,
-                            borderDash: [6, 4],
-                            tension: 0.36,
-                            fill: false
-                        }
-                    ]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: { position: 'bottom' },
-                        tooltip: {
-                            mode: 'index',
-                            intersect: false,
-                            backgroundColor: 'rgba(15, 23, 42, 0.92)',
-                            padding: 11,
-                            cornerRadius: 8
-                        }
-                    },
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            grid: { color: '#E2E8F0', borderDash: [4, 4] },
-                            title: { display: true, text: 'Indexed Volume' }
-                        },
-                        x: { grid: { display: false } }
-                    }
-                }
-            });
-
-            const ctxAlert = document.getElementById('alertChart').getContext('2d');
-            new Chart(ctxAlert, {
-                type: 'doughnut',
-                data: {
-                    labels: ['Non-Actionable Artifacts', 'Medium-Priority Engagement Events', 'High-Acuity Clinical/Incident Events'],
-                    datasets: [{
-                        data: [68, 24, 8],
-                        backgroundColor: ['#94A3B8', '#60A5FA', '#EF4444'],
-                        borderWidth: 2,
-                        borderColor: '#ffffff',
-                        hoverOffset: 4
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    cutout: '68%',
-                    plugins: {
-                        legend: { position: 'bottom', labels: { boxWidth: 12 } },
-                        tooltip: {
-                            callbacks: {
-                                label: function(context) {
-                                    return ' ' + context.label + ': ' + context.parsed + '%';
-                                }
-                            }
-                        }
-                    }
-                }
-            });
-
-            const tabBtns = document.querySelectorAll('.tab-btn');
-            const tabPanes = document.querySelectorAll('.tab-pane');
-
-            tabBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    tabBtns.forEach(b => b.classList.remove('active'));
-                    tabPanes.forEach(p => p.classList.add('hidden'));
-                    btn.classList.add('active');
-                    const targetId = btn.getAttribute('data-target');
-                    document.getElementById(targetId).classList.remove('hidden');
-                });
-            });
-
-            const volumeSlider = document.getElementById('volumeSlider');
-            const reductionSlider = document.getElementById('reductionSlider');
-            const rcmSlider = document.getElementById('rcmSlider');
-
-            const volumeVal = document.getElementById('volumeVal');
-            const reductionVal = document.getElementById('reductionVal');
-            const rcmVal = document.getElementById('rcmVal');
-
-            const outSavings = document.getElementById('outSavings');
-            const outRcm = document.getElementById('outRcm');
-            const outTotal = document.getElementById('outTotal');
-
-            const COST_PER_EVENT = 0.18;
-            const BASE_REV_PER_THOUSAND_EVENTS = 620;
-
-            function calculateImpact() {
-                const volThousands = parseInt(volumeSlider.value, 10);
-                const reductionPct = parseInt(reductionSlider.value, 10) / 100;
-                const rcmPct = parseInt(rcmSlider.value, 10) / 100;
-
-                volumeVal.innerText = volThousands + 'k';
-                reductionVal.innerText = Math.round(reductionPct * 100) + '%';
-                rcmVal.innerText = Math.round(rcmPct * 100) + '%';
-
-                const monthlyEvents = volThousands * 1000;
-                const monthlyFiltered = monthlyEvents * reductionPct;
-                const annualLaborSavings = monthlyFiltered * COST_PER_EVENT * 12;
-
-                const assumedAnnualRevenue = volThousands * BASE_REV_PER_THOUSAND_EVENTS * 12;
-                const annualRecovery = assumedAnnualRevenue * rcmPct;
-
-                const totalAnnualImpact = annualLaborSavings + annualRecovery;
-
-                const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
-                outSavings.innerText = usd.format(annualLaborSavings);
-                outRcm.innerText = usd.format(annualRecovery);
-                outTotal.innerText = usd.format(totalAnnualImpact);
-            }
-
-            volumeSlider.addEventListener('input', calculateImpact);
-            reductionSlider.addEventListener('input', calculateImpact);
-            rcmSlider.addEventListener('input', calculateImpact);
-
-            calculateImpact();
-
-            const reveals = document.querySelectorAll('.reveal');
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.1 });
-            reveals.forEach((el) => observer.observe(el));
-        });
-    </script>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="/" aria-label="Aftab Shaukat, home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x=".75" y=".75" width="30.5" height="30.5" rx="7" fill="#111318" stroke="#3F3F46" stroke-width="1.5"/><path d="M6.6 22 11.4 10h1.9L18 22M8.5 18h7.6" fill="none" stroke="#F4F4F5" stroke-width="2.1"/><path d="M25.4 12.2c-.8-1.4-2-2-3.4-2-1.8 0-3 .9-3 2.5 0 3.8 6.7 2 6.7 6 0 1.9-1.4 3.1-3.5 3.1-1.7 0-3-.8-3.7-2.3" fill="none" stroke="#10B981" stroke-width="2.1"/></svg><span>AFTAB SHAUKAT</span><span class="on" aria-hidden="true">LIVE</span></a>
+<nav class="nav" id="nav" aria-label="Main"><a href="/work.html">Ventures</a><a href="/#lab">R&amp;D Lab</a><a href="/services.html">Architecture</a><a href="/about.html">About</a><a href="/resume.html">Resume</a><a class="only-menu" href="/contact.html">Contact</a></nav>
+<div class="tools">
+<button class="icon-btn" type="button" data-theme-toggle aria-label="Use light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.500v17a8.5 8.5 0 0 0 0-17Z" fill="currentColor"/></svg></button>
+<a class="btn solid sm" href="/contact.html">Briefing / Contact</a>
+<button class="icon-btn menu" type="button" data-menu aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7.500h16M4 16.500h16"/></svg></button>
+</div></div></header>
+<main id="main">
+<section class="page-hero"><div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Remote monitoring billing</span></nav><h1>Remote monitoring billing: prove the days, the minutes and the contact</h1><p class="lead">An architecture brief for RPM and RTM programs. It links each code family to its trigger, its evidence and the hold that should stop a weak claim.</p><div class="byline"><img src="/assets/images/aftab-shaukat-portrait.webp" width="52" height="52" alt="Muhammad Aftab Shaukat" loading="lazy"><div>By <a href="/about.html" rel="author">Muhammad Aftab Shaukat</a>, Founder of ROOT<br>Published May 27, 2026. Revised January 1, 2027</div></div><div class="row no-print"><button class="btn" type="button" data-print>Print or save as PDF</button></div></div></section>
+<div class="wrap doc"><aside class="toc" aria-label="On this page"><strong>On this page</strong><a href="#new">What changed for 2027</a><a href="#matrix">Trigger matrix</a><a href="#gates">Claim gates</a><a href="#lanes">RPM, RTM and ambient</a><a href="#lifecycle">Delivery lifecycle</a><a href="#denials">Denials to design against</a><a href="#care">Care management overlap</a><a href="#coverage">Coverage and policy</a><a href="#edi">EDI mapping</a><a href="#build">Build sequence</a><a href="#sources">Sources</a></aside><article class="prose">
+<div class="callout"><p><strong>Educational brief.</strong> It is not legal or billing advice. Confirm each rule against the current CMS rule, your MAC and the payer contract before go-live.</p></div>
+<section id="new"><h2>What changed for 2027</h2><p>The CY 2027 Physician Fee Schedule final rule changed who can be enrolled and how programs may be staffed. These points apply to Medicare.</p>
+<div class="tbl" tabindex="0" role="region" aria-label="Rules to build in now"><table><caption>Rules to build in now</caption><thead><tr><th scope="col">Rule</th><th scope="col">Effective</th><th scope="col">What the system needs</th></tr></thead><tbody><tr><th scope="row">New RPM and RTM patients need an initiating face-to-face visit where monitoring is discussed. Medicare-covered telehealth can qualify.</th><td>January 1, 2027</td><td>Visit date and note reference stored before the first claim</td></tr><tr><th scope="row">RTM now requires an established patient, as RPM already did</th><td>January 1, 2027</td><td>Relationship check at enrollment, with therapy cases reviewed separately</td></tr><tr><th scope="row">Patients enrolled before 2027 do not need a new initiating visit</th><td>January 1, 2027</td><td>Original enrollment date kept as evidence</td></tr><tr><th scope="row">Clinical staff time must come from direct employees of the billing practice</th><td>January 1, 2029</td><td>Employer recorded for every staff member who logs time</td></tr></tbody></table></div>
+<p>Payment for device supply and setup codes also fell, while treatment management codes were largely protected. Programs that rely on device revenue should rebuild their forecasts. Published summaries differ on whether the initiating visit must be separately reportable, so check the rule text.</p></section>
+<section id="matrix"><h2>Trigger matrix</h2><p>A claim should be created only when its trigger is met and its evidence is attached.</p>
+<div class="tbl" tabindex="0" role="region" aria-label="RPM codes"><table><caption>RPM codes</caption><thead><tr><th scope="col">Code</th><th scope="col">Trigger</th><th scope="col">Evidence</th><th scope="col">Hold the claim when</th></tr></thead><tbody><tr><th scope="row">99453</th><td>Device setup and patient education</td><td>Setup date, education note, device ID</td><td>Setup was already billed for this episode</td></tr><tr><th scope="row">99445</th><td>2 to 15 days of readings in a 30-day period</td><td>Date-stamped transmission log</td><td>99454 applies to the same period</td></tr><tr><th scope="row">99454</th><td>16 or more days of readings in a 30-day period</td><td>Date-stamped transmission log</td><td>Fewer than 16 days are logged</td></tr><tr><th scope="row">99470</th><td>First 10 minutes of management in the month</td><td>Time log and live contact record</td><td>99457 is billed for the same month</td></tr><tr><th scope="row">99457</th><td>First 20 minutes of management in the month</td><td>Time log and live contact record</td><td>There is no real-time contact with the patient or caregiver</td></tr><tr><th scope="row">99458</th><td>Each further 20 minutes</td><td>Additional complete time block</td><td>The block is not complete</td></tr></tbody></table></div>
+<div class="tbl" tabindex="0" role="region" aria-label="RTM codes"><table><caption>RTM codes</caption><thead><tr><th scope="col">Code</th><th scope="col">Trigger</th><th scope="col">Evidence</th><th scope="col">Hold the claim when</th></tr></thead><tbody><tr><th scope="row">98975</th><td>Setup and patient education</td><td>Setup date and education note</td><td>Setup was already billed for this episode</td></tr><tr><th scope="row">98984, 98985, 98986</th><td>2 to 15 days: respiratory, musculoskeletal, cognitive behavioral</td><td>Date-stamped data log</td><td>The 16-day code applies</td></tr><tr><th scope="row">98976, 98977, 98978</th><td>16 or more days: respiratory, musculoskeletal, cognitive behavioral</td><td>Date-stamped data log</td><td>Fewer than 16 days are logged</td></tr><tr><th scope="row">98979</th><td>First 10 minutes of management in the month</td><td>Time log and live contact record</td><td>98980 is billed for the same month</td></tr><tr><th scope="row">98980</th><td>First 20 minutes of management in the month</td><td>Time log and live contact record</td><td>There is no live contact</td></tr><tr><th scope="row">98981</th><td>Each further 20 minutes</td><td>Additional complete time block</td><td>The block is not complete</td></tr></tbody></table></div></section>
+<section id="gates"><h2>Claim gates</h2><p>Run the gates in order. A failed gate creates a work item with an owner and never a silent skip.</p><ol class="flow"><li><strong>Enrollment</strong><span>Established patient, initiating visit, consent and order are on file.</span></li><li><strong>Diagnosis</strong><span>The condition supports the monitoring that was ordered.</span></li><li><strong>Days</strong><span>Count unique days in the 30-day period, then choose one supply code.</span></li><li><strong>Minutes</strong><span>Time is logged by person, date and activity, and is not reused by another program.</span></li><li><strong>Contact</strong><span>At least one real-time conversation is recorded for the month.</span></li><li><strong>Overlap</strong><span>No conflicting RPM, RTM or other practitioner claim exists for the period.</span></li><li><strong>Release</strong><span>The rule version and evidence links are stored with the claim.</span></li></ol></section>
+<section id="lanes"><h2>RPM, RTM and ambient monitoring</h2><p>RPM tracks the body’s own measurements. RTM tracks response to therapy, including what the patient reports. Ambient monitoring watches for safety events and is usually paid through facility contracts, not these codes.</p><div class="tbl" tabindex="0" role="region" aria-label="How the lanes differ"><table><caption>How the lanes differ</caption><thead><tr><th scope="col"></th><th scope="col">RPM</th><th scope="col">RTM</th><th scope="col">Ambient safety</th></tr></thead><tbody><tr><th scope="row">Patients</th><td>Hypertension, diabetes, heart failure, COPD</td><td>Rehabilitation, asthma, behavioral health</td><td>Older adults at risk of falls or wandering</td></tr><tr><th scope="row">Data</th><td>Automatic physiologic readings</td><td>Adherence and therapy response, some self-reported</td><td>Movement and position events</td></tr><tr><th scope="row">Devices</th><td>Cellular blood pressure cuff, glucose monitor, pulse oximeter, scale</td><td>Smart inhaler, motion app, therapy tracker</td><td>Camera, radar, pressure pad</td></tr><tr><th scope="row">Team</th><td>Physicians, practitioners and clinical staff</td><td>Therapists and qualified practitioners</td><td>Virtual nurses and facility caregivers</td></tr><tr><th scope="row">Payment</th><td>CPT codes above</td><td>CPT codes above</td><td>Facility or program contract</td></tr></tbody></table></div></section>
+<section id="lifecycle"><h2>Delivery lifecycle</h2><ol class="flow"><li><strong>Enroll</strong><span>Visit, order, consent, device and patient education.</span></li><li><strong>Transmit</strong><span>Readings arrive with a date, device and patient match.</span></li><li><strong>Triage</strong><span>Noise is filtered and a person reviews what remains.</span></li><li><strong>Act</strong><span>Qualified staff contact the patient and record the time.</span></li><li><strong>Bill</strong><span>Gates run, evidence is attached and the claim is released.</span></li><li><strong>Learn</strong><span>Denials change enrollment, documentation or rules.</span></li></ol></section>
+<section id="denials"><h2>Denials to design against</h2><div class="tbl" tabindex="0" role="region" aria-label="Adjustment codes and the control that prevents them"><table><caption>Adjustment codes and the control that prevents them</caption><thead><tr><th scope="col">Signal</th><th scope="col">Common cause</th><th scope="col">Control</th></tr></thead><tbody><tr><th scope="row">CO-11</th><td>Diagnosis does not support the service</td><td>Diagnosis check when the claim is built</td></tr><tr><th scope="row">CO-151</th><td>Billed frequency is not supported</td><td>Rolling 30-day check and one-time setup lock</td></tr><tr><th scope="row">CO-97</th><td>Service is included in another one</td><td>Overlap check across practitioners and programs</td></tr></tbody></table></div></section>
+<section id="care"><h2>Care management overlap</h2><p>RPM or RTM can run beside chronic care, principal care, transitional care and behavioral health integration. The same minute can count only once. RPM and RTM are generally not billed together for the same patient in the same period.</p>
+<details class="q"><summary>Care management families and 2026 relative value units</summary><div><p>Historical planning data from the CMS January 2026 file. New values apply from January 1, 2027, so do not use these for current pricing.</p><div class="tbl" tabindex="0" role="region" aria-label="2026 total RVUs, non-facility / facility"><table><caption>2026 total RVUs, non-facility / facility</caption><thead><tr><th scope="col">Service</th><th scope="col">Codes</th><th scope="col">Trigger</th><th scope="col">RVUs</th></tr></thead><tbody><tr><th scope="row">Chronic care, staff</th><td>99490, 99439</td><td>Multiple chronic conditions, care plan, monthly time</td><td>1.98 / 1.31; 1.51 / 0.92</td></tr><tr><th scope="row">Chronic care, practitioner</th><td>99491, 99437</td><td>Practitioner’s own time</td><td>2.67 / 1.96; 1.89 / 1.31</td></tr><tr><th scope="row">Complex chronic care</th><td>99487, 99489</td><td>Higher complexity and more time</td><td>4.32 / 2.37; 2.34 / 1.31</td></tr><tr><th scope="row">Principal care</th><td>99424 to 99427</td><td>One high-risk condition</td><td>1.62 to 2.62 / 0.94 to 1.94</td></tr><tr><th scope="row">Transitional care</th><td>99495, 99496</td><td>Contact in 2 business days; visit in 14 or 7 days</td><td>6.59 / 3.66; 8.94 / 4.98</td></tr><tr><th scope="row">Behavioral health</th><td>99484, 99492 to 99494</td><td>Integration or collaborative care</td><td>1.72, 4.80, 4.34, 1.84 (non-facility)</td></tr></tbody></table></div></div></details></section>
+<section id="coverage"><h2>Coverage and policy</h2><p>Coverage and payment are separate decisions. Check them in this order, and store the rule version you used.</p><ol class="flow"><li><strong>National</strong><span>CMS National Coverage Determinations and payment rules.</span></li><li><strong>Local</strong><span>Your MAC’s Local Coverage Determinations.</span></li><li><strong>Billing articles</strong><span>Code pairs and documentation detail tied to local policy.</span></li><li><strong>Contract</strong><span>Medicare Advantage and commercial plan terms.</span></li></ol><p>Also track the HHS Office of Inspector General for audit focus, the Office for Civil Rights for HIPAA and the FDA for device status.</p></section>
+<section id="edi"><h2>EDI mapping</h2><div class="tbl" tabindex="0" role="region" aria-label="Where the evidence meets the claim"><table><caption>Where the evidence meets the claim</caption><thead><tr><th scope="col">Transaction</th><th scope="col">Location</th><th scope="col">What to control</th></tr></thead><tbody><tr><th scope="row">837P</th><td>2000A PRV and 2010AA NM1</td><td>Billing provider taxonomy and NPI</td></tr><tr><th scope="row">837P</th><td>2000B SBR</td><td>Subscriber and payer order</td></tr><tr><th scope="row">837P</th><td>2300 CLM and HI</td><td>Charge, place of service and diagnoses</td></tr><tr><th scope="row">837P</th><td>2400 SV1 and DTP</td><td>Code, modifiers, units and service dates</td></tr><tr><th scope="row">837I</th><td>2300 CL1 and 2400 SV2</td><td>Admission context and revenue codes</td></tr><tr><th scope="row">835</th><td>2100 CLP</td><td>Claim status, billed and paid amounts</td></tr><tr><th scope="row">835</th><td>2110 SVC and CAS</td><td>Line payment and adjustment reasons</td></tr></tbody></table></div><p>Send every 835 adjustment back to the gate that should have caught it. That is how the rules improve.</p></section>
+<section id="build"><h2>Build sequence</h2><div class="two"><div><h3>Operations first</h3><ul class="list"><li>Define RPM, RTM and ambient services separately</li><li>Set enrollment, consent and device steps</li><li>Agree triage levels and response times</li><li>Review documentation quality monthly</li></ul></div><div><h3>Then the system</h3><ul class="list"><li>One patient timeline for readings, contact and time</li><li>Rules stored with effective dates</li><li>Claim builder with the gates above</li><li>Dashboard for clean claims, denials and aging</li></ul></div></div></section>
+<section id="sources"><h2>Sources</h2><h3>Policy</h3><ul class="list"><li>CY 2027 Physician Fee Schedule final rule, Federal Register document 2026-22743, published November 9, 2026</li><li><a class="link" href="https://www.goodwinlaw.com/en/insights/publications/2026/12/alerts-hltc-key-takeaways-cy-2027-medicare-physician-fee-schedule">Goodwin: key takeaways from the 2027 final rule</a></li><li><a class="link" href="https://www.nixonlawgroup.com/resources/2027-medicare-physician-fee-schedule-final-rule-major-changes-to-rpm-and-rtm-reimbursement-clinical-staffing-and-compliance">Nixon Law Group: RPM and RTM changes for 2027</a></li><li><a class="link" href="https://journal.ahima.org/page/understanding-2026-code-updates-for-remote-monitoring">AHIMA: 2026 code updates for remote monitoring</a></li><li><a class="link" href="https://www.cms.gov/files/document/mln901705-telehealth-remote-patient-monitoring.pdf">CMS MLN901705: telehealth and remote monitoring</a></li><li><a class="link" href="https://www.cms.gov/files/document/mln908628-transitional-care-management-services.pdf">CMS MLN908628: transitional care management</a></li><li><a class="link" href="https://www.cms.gov/medicare-coverage-database/search.aspx">Medicare Coverage Database</a></li></ul>
+<h3>Research</h3><ul class="list"><li>Vegesna A, et al. Remote Patient Monitoring via Non-Invasive Digital Technologies. Telemed J E Health. 2017. <a class="link" href="https://doi.org/10.1089/tmj.2016.0051">doi:10.1089/tmj.2016.0051</a></li><li>de Farias FAC, et al. Remote Patient Monitoring: A Systematic Review. Telemed J E Health. 2020. <a class="link" href="https://doi.org/10.1089/tmj.2019.0066">doi:10.1089/tmj.2019.0066</a></li><li>Tan SY, et al. Impacts of remote patient monitoring interventions. npj Digit Med. 2024. <a class="link" href="https://doi.org/10.1038/s41746-024-01182-w">doi:10.1038/s41746-024-01182-w</a></li><li>Ong MK, et al. BEAT-HF randomized trial. JAMA Intern Med. 2016. <a class="link" href="https://doi.org/10.1001/jamainternmed.2015.7712">doi:10.1001/jamainternmed.2015.7712</a></li><li>Taylor ML, et al. Economic Evaluations of Remote Patient Monitoring. Value Health. 2022. <a class="link" href="https://doi.org/10.1016/j.jval.2021.12.001">doi:10.1016/j.jval.2021.12.001</a></li></ul>
+<p class="note">CPT is copyright American Medical Association. HCPCS Level II is maintained by CMS.</p><div class="row"><a class="btn solid" href="/contact.html?for=enterprise">Discuss a monitoring program</a><a class="btn" href="/cleanroom-rcm-proof.html">See the clean-room demonstration</a></div></section></article></div>
+</main>
+<footer class="foot"><div class="wrap">
+<div class="foot-grid">
+<div class="about"><a class="brand" href="/" style="color:var(--text)"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x=".75" y=".75" width="30.5" height="30.5" rx="7" fill="#111318" stroke="#3F3F46" stroke-width="1.5"/><path d="M6.6 22 11.4 10h1.9L18 22M8.5 18h7.6" fill="none" stroke="#F4F4F5" stroke-width="2.1"/><path d="M25.4 12.2c-.8-1.4-2-2-3.4-2-1.8 0-3 .9-3 2.5 0 3.8 6.7 2 6.7 6 0 1.9-1.4 3.1-3.5 3.1-1.7 0-3-.8-3.7-2.3" fill="none" stroke="#10B981" stroke-width="2.1"/></svg><span>AFTAB SHAUKAT</span></a>
+<p style="margin-top:16px">Startup builder focused on Healthcare, Operations, Data, and AI. I solve business problems, build systems, and create future-ready products.</p>
+<p style="margin-top:12px">Rawalpindi, Pakistan, working with U.S. healthcare teams.</p></div>
+<nav aria-label="Site"><h2>Site</h2><ul><li><a href="/work.html">Venture index</a></li><li><a href="/services.html">Services</a></li><li><a href="/about.html">About</a></li><li><a href="/resume.html">Resume</a></li><li><a href="/contact.html">Contact</a></li></ul></nav>
+<nav aria-label="Proof pages"><h2>Proof pages</h2><ul><li><a href="/healthcare-rcm-transformation.html">RCM transformation guide</a></li><li><a href="/cleanroom-rcm-proof.html">Clean-room RCM demonstration</a></li><li><a href="/hospice-nursing-home-billing-rcm.html">Hospice and nursing home billing</a></li><li><a href="/remote-monitoring-rcm-architecture.html">Remote monitoring billing</a></li></ul></nav>
+</div>
+<div class="ids"><h2>Official verified profiles</h2><ul><li><a rel="me" href="https://rootrcm.com/en/company#person-aftab">ROOT founder profile</a></li><li><a rel="me" href="https://www.linkedin.com/in/healthcare-rcm-leader/">LinkedIn</a></li><li><a rel="me" href="https://github.com/aashaukatc">GitHub</a></li><li><a rel="me" href="https://orcid.org/0009-0009-0342-9877">ORCID</a></li><li><a rel="me" href="https://x.com/aaaftabshaukat">X @aaaftabshaukat</a></li></ul></div>
+<div class="base"><span>© 2027 Muhammad Aftab Shaukat</span><span>No client or patient information is published here. <a href="/llms.txt">llms.txt</a></span></div>
+</div></footer>
+<script src="/assets/js/app.js" defer></script>
 </body>
 </html>
-
-
-

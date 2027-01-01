@@ -32,8 +32,3 @@ This checklist ensures public research assets remain structured for future journ
 - [ ] External references listed
 - [ ] DOI/CMS references validated
 - [ ] Suggested citation block present if needed
-
-## Public UI ORCID Rule
-
-- [ ] ORCID metadata can remain in repo files
-- [ ] ORCID labels/badges/sections are absent from public pages

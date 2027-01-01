@@ -1,0 +1,10 @@
+/* SUBJECT AND OWNER */
+Muhammad Aftab Shaukat, Founder of ROOT
+Rawalpindi, Pakistan
+https://aftabshaukat.me/contact.html
+
+/* SITE */
+Updated: 2027-01-01
+Static HTML, CSS and JavaScript. No tracking and no dependencies.
+Typefaces: Plus Jakarta Sans, JetBrains Mono
+Image credits: /assets/images/ATTRIBUTION.md

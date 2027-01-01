@@ -1,13 +1,39 @@
 # Muhammad Aftab Shaukat
 
-Muhammad Aftab Shaukat (also known as Aftab Shaukat) is the Founder of ROOT — Revenue Operations & Outcomes Technology Incorporated — a U.S. healthcare revenue cycle management and data intelligence partner. He leads client solutions and service delivery and works across healthcare revenue-cycle operations, solutions architecture, business analysis and applied data-intelligence research. The [official ROOT founder profile](https://rootrcm.com/en/company#person-aftab) and this portfolio represent the same professional identity.
+> Muhammad Aftab Shaukat (Aftab Shaukat) is the Founder of ROOT (Revenue Operations & Outcomes Technology), a U.S. healthcare revenue cycle company. He leads client solutions, operational architecture and service delivery. He is based in Rawalpindi, Pakistan.
 
-- [Professional portfolio](https://aftabshaukat.me/)
-- [About and career scope](https://aftabshaukat.me/about.html)
-- [Selected work and research](https://aftabshaukat.me/work.html)
-- [ROOT leadership](https://rootrcm.com/en/company#person-aftab)
-- [GitHub profile](https://github.com/aashaukatc)
+He has 8+ years in U.S. healthcare RCM and billing systems (since 2018) and 12+ years across economic analysis, enterprise operations and systems. His main areas are healthcare RCM transformation, denial management and A/R workflows, prior authorization and credentialing, solutions architecture, healthcare data governance and reporting, and AI-assisted operations.
+
+## Identity
+- [Website](https://aftabshaukat.me/): canonical personal site
+- [About and press bio](https://aftabshaukat.me/about.html)
+- [ROOT founder profile](https://rootrcm.com/en/company#person-aftab): his profile on the company site
+- [LinkedIn](https://www.linkedin.com/in/healthcare-rcm-leader/)
+- [GitHub](https://github.com/aashaukatc)
 - [ORCID](https://orcid.org/0009-0009-0342-9877)
-- [Governance-first clean-room RCM working paper](https://github.com/aashaukatc/governance-first-cleanroom-rcm)
+- [X](https://x.com/aaaftabshaukat)
 
-Professional operating-scope figures on the portfolio are historical scope, not ROOT's client results. Research demonstrations use synthetic data.
+## Proof pages
+- [Healthcare RCM transformation guide](https://aftabshaukat.me/healthcare-rcm-transformation.html): where revenue work breaks, 2027 prior authorization rules, and when to use RPA, APIs or AI
+- [Clean-room RCM demonstration](https://aftabshaukat.me/cleanroom-rcm-proof.html): synthetic data, control results and limitations
+- [Hospice and nursing home billing guide](https://aftabshaukat.me/hospice-nursing-home-billing-rcm.html): payer decision table and denial workqueue
+- [Remote monitoring billing architecture](https://aftabshaukat.me/remote-monitoring-rcm-architecture.html): RPM and RTM trigger matrix for 2027
+
+## Work
+- [Venture index](https://aftabshaukat.me/work.html)
+- [Services](https://aftabshaukat.me/services.html)
+- [Resume](https://aftabshaukat.me/resume.html)
+
+## Public repositories
+- [governance-first-cleanroom-rcm](https://github.com/aashaukatc/governance-first-cleanroom-rcm): synthetic, clean-room public research companion, not a production client platform
+- [maslayehhai](https://github.com/aashaukatc/maslayehhai)
+- [Sehatyab](https://github.com/aashaukatc/Sehatyab)
+- [-Ananas](https://github.com/aashaukatc/-Ananas)
+
+## Contact
+- [Contact page](https://aftabshaukat.me/contact.html): the route for all inquiries
+
+## Notes
+- ROOT is his current company. Earlier employers and ventures are separate organizations.
+- Research data on this site is synthetic. No client results are published.
+- [Full text version](https://aftabshaukat.me/llms-full.txt)

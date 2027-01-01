@@ -1,128 +1,256 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Hospice & Nursing Home Billing RCM Guide | Medicare, SNF, Codes, KPIs</title>
-  <meta name="description" content="Public U.S. hospice and nursing home billing RCM guide covering Medicare hospice, SNF billing, PDPM, MDS, CPT, HCPCS, TOB, POS, compliance, software, KPIs, AR, denials, and implementation planning." />
-  <meta name="keywords" content="hospice billing, nursing home billing, SNF billing, skilled nursing facility billing, Medicare hospice billing, PDPM, MDS, RAI, Q5001, Q5004, GV modifier, GW modifier, condition code 07, revenue cycle management, RCM, post-acute billing, PointClickCare, MatrixCare, WellSky, Axxess, KanTime" />
-  <meta name="author" content="Aftab Shaukat" />
-  <meta name="theme-color" content="#080b12" />
-  <meta name="robots" content="index, follow, max-image-preview:large" />
-  <link rel="canonical" href="https://aftabshaukat.me/hospice-nursing-home-billing-rcm.html" />
-  <meta property="og:type" content="article" />
-  <meta property="og:title" content="Hospice & Nursing Home Billing RCM Guide" />
-  <meta property="og:description" content="Interactive public guide for Medicare hospice billing, SNF billing, nursing home RCM, codes, software, benchmarks, compliance risks, and workflow design." />
-  <meta property="og:url" content="https://aftabshaukat.me/hospice-nursing-home-billing-rcm.html" />
-  <meta property="og:site_name" content="Aftab Shaukat" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Hospice & Nursing Home Billing RCM Guide" />
-  <meta name="twitter:description" content="A public research guide for post-acute billing: hospice, SNF, Medicare RCM, codes, KPIs, software, documentation, and compliance." />
-  <script type="application/ld+json">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hospice and Nursing Home Billing Guide | Aftab Shaukat</title>
+<meta name="description" content="Who to bill for hospice, SNF and nursing home care, how to work the denials, and the timing, code and audit controls behind each Medicare model.">
+<meta name="author" content="Muhammad Aftab Shaukat">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#09090B">
+<link rel="canonical" href="https://aftabshaukat.me/hospice-nursing-home-billing-rcm.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Aftab Shaukat">
+<meta property="og:title" content="Hospice and Nursing Home Billing Guide | Aftab Shaukat">
+<meta property="og:description" content="Who to bill for hospice, SNF and nursing home care, how to work the denials, and the timing, code and audit controls behind each Medicare model.">
+<meta property="og:url" content="https://aftabshaukat.me/hospice-nursing-home-billing-rcm.html">
+<meta property="og:image" content="https://aftabshaukat.me/assets/images/og-aftab-shaukat.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Muhammad Aftab Shaukat, Founder of ROOT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@aaaftabshaukat">
+<meta name="twitter:title" content="Hospice and Nursing Home Billing Guide | Aftab Shaukat">
+<meta name="twitter:description" content="Who to bill for hospice, SNF and nursing home care, how to work the denials, and the timing, code and audit controls behind each Medicare model.">
+<meta name="twitter:image" content="https://aftabshaukat.me/assets/images/og-aftab-shaukat.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/images/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/styles.css">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
   {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Hospice and Nursing Home Billing Revenue Cycle Management Guide",
-    "description": "Public guide covering U.S. hospice billing, skilled nursing facility billing, nursing home billing, Medicare RCM, coding, compliance, software, KPIs, AR, denials, appeals, and implementation planning.",
-    "author": {"@type": "Person", "name": "Aftab Shaukat"},
-    "publisher": {"@type": "Person", "name": "Aftab Shaukat"},
-    "datePublished": "2026-05-26",
-    "dateModified": "2026-05-27",
-    "mainEntityOfPage": "https://aftabshaukat.me/hospice-nursing-home-billing-rcm.html",
-    "articleSection": ["Healthcare RCM", "Hospice Billing", "SNF Billing", "Post-Acute Billing", "Medicare Billing"],
-    "keywords": "hospice billing, nursing home billing, SNF billing, Medicare hospice, PDPM, MDS, RCM, CPT, HCPCS, revenue codes, AR, denials"
-  }
-  </script>
-  <script type="application/ld+json">
+   "@type": "WebSite",
+   "@id": "https://aftabshaukat.me/#website",
+   "url": "https://aftabshaukat.me/",
+   "name": "Aftab Shaukat",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://aftabshaukat.me/#person"
+   }
+  },
   {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {"@type":"Question","name":"What is the difference between hospice billing and SNF billing?","acceptedAnswer":{"@type":"Answer","text":"Hospice billing is generally Medicare Part A per-diem billing tied to election, certification, levels of care, NOE timing, and relatedness logic. SNF billing is generally tied to Medicare skilled coverage, MDS/RAI data, PDPM/HIPPS classification, physician certification, consolidated billing, and Part A or Part B claim rules."}},
-      {"@type":"Question","name":"Does Medicare cover custodial nursing home care?","acceptedAnswer":{"@type":"Answer","text":"Medicare generally does not cover long-term custodial nursing home room and board. Medicaid or private pay often handles custodial nursing facility care, and Medicaid rules are state-specific."}},
-      {"@type":"Question","name":"What KPIs should a hospice or SNF billing operation track?","acceptedAnswer":{"@type":"Answer","text":"Common management targets include clean claim rate, denial rate, net AR days, days to bill, days to payment, AR over 90 days, net collection rate, appeal overturn rate, late NOE/certification losses, and hospice outside-relatedness denials."}}
-    ]
+   "@type": "WebPage",
+   "@id": "https://aftabshaukat.me/hospice-nursing-home-billing-rcm.html#webpage",
+   "url": "https://aftabshaukat.me/hospice-nursing-home-billing-rcm.html",
+   "name": "Hospice and Nursing Home Billing Guide | Aftab Shaukat",
+   "description": "Who to bill for hospice, SNF and nursing home care, how to work the denials, and the timing, code and audit controls behind each Medicare model.",
+   "isPartOf": {
+    "@id": "https://aftabshaukat.me/#website"
+   },
+   "inLanguage": "en",
+   "dateModified": "2027-01-01",
+   "about": {
+    "@id": "https://aftabshaukat.me/#person"
+   },
+   "breadcrumb": {
+    "@id": "https://aftabshaukat.me/hospice-nursing-home-billing-rcm.html#breadcrumb"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://aftabshaukat.me/#person",
+   "name": "Muhammad Aftab Shaukat",
+   "jobTitle": "Founder & RCM Solutions Architect",
+   "description": "Founder of ROOT (Revenue Operations & Outcomes Technology), working across U.S. healthcare revenue cycle operations, solutions architecture, governed data and AI-assisted workflows.",
+   "url": "https://aftabshaukat.me/",
+   "image": "https://aftabshaukat.me/assets/images/aftab-shaukat-portrait.jpg",
+   "homeLocation": {
+    "@type": "Place",
+    "name": "Rawalpindi, Pakistan"
+   },
+   "worksFor": {
+    "@id": "https://rootrcm.com/#organization"
+   },
+   "knowsAbout": [
+    "Healthcare Revenue Cycle Management",
+    "Solutions Architecture",
+    "Healthcare Data Governance",
+    "Denial Management Workflows",
+    "AI-Assisted Operations",
+    "Revenue Intelligence",
+    "RCM Transformation",
+    "Revenue Cycle Automation",
+    "Accounts Receivable Management",
+    "Payment Posting and Reconciliation",
+    "Prior Authorization Workflows",
+    "Provider Credentialing and Payer Enrollment",
+    "Hospice and Skilled Nursing Facility Billing",
+    "Remote Patient Monitoring Billing",
+    "Business Analysis",
+    "Power BI and SQL Server Reporting"
+   ],
+   "sameAs": [
+    "https://www.linkedin.com/in/healthcare-rcm-leader/",
+    "https://github.com/aashaukatc",
+    "https://orcid.org/0009-0009-0342-9877",
+    "https://rootrcm.com/en/company#person-aftab",
+    "https://x.com/aaaftabshaukat"
+   ]
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://rootrcm.com/#organization",
+   "name": "ROOT (Revenue Operations & Outcomes Technology)",
+   "url": "https://rootrcm.com/en",
+   "founder": {
+    "@id": "https://aftabshaukat.me/#person"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://aftabshaukat.me/hospice-nursing-home-billing-rcm.html#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://aftabshaukat.me/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Hospice and nursing home billing",
+     "item": "https://aftabshaukat.me/hospice-nursing-home-billing-rcm.html"
+    }
+   ]
+  },
+  {
+   "@type": "TechArticle",
+   "@id": "https://aftabshaukat.me/hospice-nursing-home-billing-rcm.html#article",
+   "headline": "Hospice and Nursing Home Billing: Who Pays, What Fails, Who Acts",
+   "description": "Who to bill for hospice, SNF and nursing home care, how to work the denials, and the timing, code and audit controls behind each Medicare model.",
+   "author": {
+    "@id": "https://aftabshaukat.me/#person"
+   },
+   "publisher": {
+    "@id": "https://aftabshaukat.me/#person"
+   },
+   "datePublished": "2026-05-26",
+   "dateModified": "2027-01-01",
+   "image": "https://aftabshaukat.me/assets/images/og-aftab-shaukat.png",
+   "mainEntityOfPage": {
+    "@id": "https://aftabshaukat.me/hospice-nursing-home-billing-rcm.html#webpage"
+   },
+   "inLanguage": "en",
+   "keywords": "hospice billing, SNF billing, nursing home billing, PDPM, consolidated billing, denial management"
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://aftabshaukat.me/hospice-nursing-home-billing-rcm.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is hospice billing the same as home health billing?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Hospice has its own election, certification, prognosis, level-of-care, Notice of Election and relatedness rules. Home health has different certification, assessment and payment mechanics."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is nursing home billing the same as SNF billing?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. SNF usually refers to skilled, Medicare-covered care. A nursing home can also provide custodial long-term care, which is often paid by Medicaid or privately."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Medicare cover custodial nursing home care?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Medicare generally does not cover long-term custodial room and board. Medicaid or private payment often does, and Medicaid rules differ by state."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the biggest hospice billing risk?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The biggest preventable risks are weak election or certification documents, a late Notice of Election, an unsupported level of care and incorrect relatedness coding."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the biggest SNF billing risk?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Unsupported skilled coverage, a mismatch between the MDS and the PDPM claim, missing certification, consolidated billing errors and duplicate billing."
+     }
+    }
+   ]
   }
-  </script>
-  <style>
-    :root{--bg:#0f1115;--panel:#171b22;--panel2:#11151b;--text:#f5f1e8;--muted:#d2c9bc;--line:rgba(245,241,232,.13);--gold:#d3a85c;--green:#6cae75;--blue:#6ca8ff;--red:#ff7777;--cream:#fff8eb;--link:#9ec5ff;--shadow:0 20px 70px rgba(0,0,0,.28)}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(circle at top left,rgba(211,168,92,.17),transparent 28%),radial-gradient(circle at 80% 0,rgba(108,168,255,.08),transparent 28%),var(--bg);color:var(--text);line-height:1.65}a{color:inherit}.wrap{width:min(1180px,calc(100% - 32px));margin:auto}.top{position:sticky;top:0;z-index:20;background:rgba(15,17,21,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}nav{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:16px 0}.brand{font-weight:900;letter-spacing:-.03em;text-decoration:none}.navlinks{display:flex;gap:14px;flex-wrap:wrap;color:#f1e8da;font-size:14px;font-weight:600}.navlinks a{text-decoration:none}.hero{padding:70px 0 34px}.eyebrow{color:var(--gold);font-weight:800;text-transform:uppercase;letter-spacing:.13em;font-size:12px}h1{font-size:clamp(38px,6vw,68px);line-height:1;margin:16px 0 20px;letter-spacing:-.06em;max-width:1060px}h2{font-size:clamp(26px,3vw,38px);line-height:1.08;margin:0 0 18px;letter-spacing:-.04em}h3{font-size:22px;margin:24px 0 10px;letter-spacing:-.02em}.lead{font-size:clamp(18px,2.2vw,23px);color:var(--muted);max-width:940px}.actions,.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.btn{border:1px solid var(--line);padding:12px 16px;border-radius:999px;font-weight:800;background:rgba(255,255,255,.04);cursor:pointer;color:var(--text);text-decoration:none}.btn.primary{background:var(--text);color:#111}.chip{border:1px solid var(--line);border-radius:999px;padding:6px 10px;color:var(--muted);font-size:13px}.dashboard{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:30px 0}.stat{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}.stat strong{font-size:24px;color:var(--gold);display:block}.layout{display:grid;grid-template-columns:280px 1fr;gap:24px;align-items:start;transition:grid-template-columns .28s ease,gap .28s ease}.layout.sidebar-collapsed{grid-template-columns:58px 1fr;gap:16px}.toc-shell{position:sticky;top:76px;min-width:0}.toc-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;transition:all .25s ease}.toc{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:22px;padding:18px;max-height:calc(100vh - 132px);overflow:auto;transition:opacity .18s ease,transform .25s ease,visibility .18s ease}.toc h3{margin:0 0 12px;font-size:15px;color:var(--gold);text-transform:uppercase;letter-spacing:.12em}.toc a{display:block;color:var(--muted);padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:14px;text-decoration:none}.toc-shell.collapsed .toc{opacity:0;visibility:hidden;transform:translateX(-22px);pointer-events:none;height:0;padding:0;border:0;overflow:hidden}.toc-shell.collapsed .toc-toggle{min-height:172px;padding:12px 8px;writing-mode:vertical-rl;text-orientation:mixed;justify-content:center;gap:10px;border-radius:18px}.toc-shell.collapsed .toc-label{display:none}.toc-shell.collapsed #tocState{font-size:13px;letter-spacing:.08em;text-transform:uppercase}.toolbox{display:grid;grid-template-columns:1fr auto auto auto;gap:10px;margin-bottom:18px}.search{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);font-size:15px}.section{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:24px;padding:26px;margin-bottom:18px;box-shadow:var(--shadow)}.section p{color:var(--muted);margin:9px 0}.section a{color:var(--link)}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.card{background:rgba(0,0,0,.18);border:1px solid var(--line);border-radius:18px;padding:18px}.card h3{margin-top:0;color:var(--cream)}.tag{display:inline-block;color:#111;background:var(--gold);font-weight:900;border-radius:999px;padding:4px 9px;font-size:11px;text-transform:uppercase;letter-spacing:.08em}.warn{border-left:5px solid var(--red)}.ok{border-left:5px solid var(--green)}.note{border-left:5px solid var(--blue);background:rgba(108,168,255,.08)}table{width:100%;border-collapse:collapse;margin:14px 0;background:rgba(0,0,0,.14);border-radius:14px;overflow:hidden}th,td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}th{color:var(--gold);background:rgba(211,168,92,.08)}td{color:var(--muted)}code{background:rgba(255,255,255,.08);border:1px solid var(--line);padding:2px 6px;border-radius:7px;color:var(--cream)}details{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0;background:rgba(0,0,0,.12)}summary{cursor:pointer;font-weight:900;color:var(--cream)}.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.step{border:1px solid var(--line);border-radius:16px;padding:14px;background:rgba(255,255,255,.035);color:var(--muted)}.step strong{color:var(--cream);display:block}.hidden{display:none!important}.foot{padding:34px 0;border-top:1px solid var(--line);margin-top:30px;color:var(--muted)}.small{font-size:13px;color:var(--muted)}.quick-jump{position:fixed;right:20px;bottom:20px;z-index:55;width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:rgba(23,27,34,.82);color:var(--text);display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
-    @media(max-width:940px){.layout,.layout.sidebar-collapsed{grid-template-columns:1fr;gap:18px}.toc-shell{position:relative;top:auto}.toc{max-height:0;opacity:0;padding:0 18px;overflow:hidden;border-color:transparent}.toc.open{max-height:70vh;opacity:1;padding:18px;border-color:var(--line);visibility:visible;transform:none}.toc-shell.collapsed .toc-toggle{min-height:auto;writing-mode:horizontal-tb;padding:12px 16px;border-radius:999px;justify-content:space-between}.toc-shell.collapsed .toc-label{display:inline}.dashboard,.grid,.flow{grid-template-columns:1fr}.toolbox{grid-template-columns:1fr}.navlinks{font-size:13px}nav{align-items:flex-start;flex-direction:column}}
-    @media print{.top,.toc-shell,.toolbox,.actions{display:none}.layout{display:block}.section{break-inside:avoid;background:#fff;color:#111;border:1px solid #ddd;box-shadow:none}body{background:#fff;color:#111}.section p,td{color:#333}h1,h2,h3,th{color:#111}}
-  </style>
+ ]
+}
+</script>
 </head>
 <body>
-  
-  <header class="top"><div class="wrap"><nav><a class="brand" href="/">Aftab Shaukat</a><div class="navlinks"><a href="/">Home</a><a href="#scope">Scope</a><a href="#codes">Codes</a><a href="#software">Software</a><a href="#kpis">KPIs</a><a href="#publication-standards">Standards</a><a href="#faq">FAQ</a></div></nav></div></header>
-  <main class="wrap">
-    <article>
-      <section class="hero">
-        <div class="eyebrow">Public research guide • U.S. post-acute revenue cycle management</div>
-        <h1>Hospice & Nursing Home Billing / Revenue Cycle Management Guide</h1>
-        <p class="lead">A practical reference for Medicare hospice billing, skilled nursing facility billing, nursing home billing, coding, compliance, software selection, KPIs, AR, denials, appeals, and practice-management workflow design.</p>
-        <div class="actions"><button class="btn primary" onclick="copyPageUrl()">Copy page URL</button><button class="btn" onclick="window.print()">Print / Save PDF</button><a class="btn" href="#quick-reference">Quick reference</a></div>
-        <div class="chips"><span class="chip">Hospice Billing</span><span class="chip">SNF Part A / Part B</span><span class="chip">PDPM / MDS</span><span class="chip">Medicare Compliance</span><span class="chip">Post-Acute RCM</span></div>
-        <div class="dashboard"><div class="stat"><strong>3</strong>Different billing models</div><div class="stat"><strong>95%+</strong>Clean-claim target</div><div class="stat"><strong>&lt;45</strong>Target net AR days</div><div class="stat"><strong>0</strong>Late NOE/certification tolerance</div></div>
-      </section>
-      <div id="researchLayout" class="layout">
-        <aside id="tocShell" class="toc-shell"><button class="btn toc-toggle" onclick="toggleToc()"><span class="toc-label">Research menu</span><span id="tocState">Hide</span></button><div id="toc" class="toc"><h3>Navigate</h3><a href="#answer">Direct answer</a><a href="#quick-reference">Quick reference</a><a href="#scope">Market scope</a><a href="#hospice">Hospice billing</a><a href="#snf">SNF / nursing facility</a><a href="#codes">Codes & claim indicators</a><a href="#workflow">RCM workflow</a><a href="#kpis">KPIs & benchmarks</a><a href="#software">Software landscape</a><a href="#risks">Compliance risks</a><a href="#staffing">Operating model</a><a href="#roadmap">Implementation roadmap</a><a href="#references">Source families</a><a href="#publication-standards">Publication standards</a><a href="#faq">FAQ</a></div></aside>
-        <div>
-          <div class="toolbox"><input id="search" class="search" placeholder="Search this guide: NOE, PDPM, GV, Q5004, PointClickCare, AR, denials..." oninput="filterSections()" /><button class="btn" onclick="expandAll()">Expand</button><button class="btn" onclick="collapseAll()">Collapse</button><button class="btn" onclick="clearSearch()">Clear</button></div>
-
-          <section id="answer" class="section searchable ok"><span class="tag">Executive answer</span><h2>Do we do nursing home and hospice care billing?</h2><p><strong>Yes.</strong> The service scope covers hospice billing, skilled nursing facility billing, nursing home revenue cycle support, eligibility, claim submission, AR follow-up, denial management, appeal packets, coding support, prebill QA, KPI governance, and practice-management workflow control.</p><p>The best positioning is <strong>compliance-first, Medicare-ready, analytics-driven post-acute RCM</strong>. A serious billing service in this space should not act like a claim-submission shop; it should control intake, documentation readiness, coding, billing, remittance, denials, appeals, audit risk, and financial performance.</p></section>
-
-          <section id="quick-reference" class="section searchable note"><span class="tag">Quick reference</span><h2>At-a-glance: what matters most</h2><div class="grid"><div class="card"><h3>Hospice control points</h3><p>Election, certification, NOE timing, level of care, relatedness logic, terminal prognosis support, Q500x location coding, GV/GW/condition code 07.</p></div><div class="card"><h3>SNF control points</h3><p>Medicare coverage, physician certification, MDS/RAI, PDPM/HIPPS, consolidated billing, POS 31/32, Part A versus Part B logic.</p></div><div class="card"><h3>Financial controls</h3><p>Clean claims, days to bill, days to payment, AR aging, net collection rate, denial rate, appeal overturn rate, underpayment review.</p></div><div class="card"><h3>Compliance controls</h3><p>Prebill QA, documentation sufficiency, audit calendar, payer-rule library, CAPA process, denial root-cause governance.</p></div></div></section>
-
-          <section id="scope" class="section searchable"><span class="tag">Market scope</span><h2>Three different billing models must not be mixed</h2><table><tr><th>Model</th><th>Primary logic</th><th>Risk level</th><th>Launch priority</th></tr><tr><td>Medicare hospice</td><td>Part A per diem, levels of care, election/certification, NOE, relatedness logic</td><td>High documentation and election risk</td><td>Start here</td></tr><tr><td>Medicare SNF skilled care</td><td>SNF PPS, PDPM, MDS/RAI, physician certification, consolidated billing</td><td>High coding, coverage, and bundled-service risk</td><td>Second launch lane</td></tr><tr><td>Custodial nursing facility room & board</td><td>Often Medicaid/private pay; heavily state-specific</td><td>High state-policy and patient-liability variability</td><td>Add after federal core is stable</td></tr></table><p>Nationally, the most scalable route is Medicare hospice and Medicare SNF Part A/Part B first, then Medicaid long-term-care billing state by state after payer libraries and patient-liability rules are stable.</p></section>
-
-          <section id="hospice" class="section searchable"><span class="tag">Hospice billing</span><h2>Hospice regulatory and billing foundation</h2><div class="grid"><div class="card"><h3>Core federal framework</h3><p>Hospice billing is governed by 42 CFR Part 418, Medicare Benefit Policy Manual Chapter 9, and Medicare Claims Processing Manual Chapter 11.</p></div><div class="card"><h3>Payment model</h3><p>Hospice is paid mainly through per-diem levels of care: routine home care, continuous home care, inpatient respite, and general inpatient care.</p></div></div><details open><summary>Critical hospice timing controls</summary><ul><li>Valid hospice election before billing.</li><li>Certification of terminal illness, prognosis of 6 months or less, and patient-specific narrative.</li><li>Oral/written certification within 2 calendar days after hospice care starts for the first period.</li><li>Notice of Election accepted within 5 calendar days of hospice admission.</li><li>Initial RN assessment within 48 hours after election completion.</li><li>Comprehensive assessment within 5 calendar days.</li><li>IDG plan-of-care review at least every 15 days.</li><li>Face-to-face encounter generally required before third and later benefit-period recertifications.</li></ul></details><details><summary>Hospice claim-control points</summary><ul><li>Election statement and addendum rights.</li><li>NOE, NOTR, transfer/change transactions.</li><li>Level-of-care accuracy: RHC, CHC, respite, GIP.</li><li>Site-of-service Q500x coding.</li><li>Related versus unrelated service logic.</li><li>GV/GW/condition code 07 governance.</li><li>Late NOE or late certification provider-liability days.</li><li>Diagnosis integrity: avoid vague principal diagnosis when a definitive terminal diagnosis is known.</li></ul></details></section>
-
-          <section id="snf" class="section searchable"><span class="tag">SNF / nursing facility</span><h2>SNF and nursing home billing foundation</h2><p>Nursing home billing must separate <strong>Medicare SNF skilled care</strong> from <strong>custodial nursing facility care</strong>. Medicare generally does not cover long-term custodial nursing home room and board, while Medicaid may cover it under state-specific rules.</p><details open><summary>Core SNF Medicare Part A controls</summary><ul><li>Medicare coverage basis and qualifying skilled need.</li><li>Prior hospitalization / 3-day rule where applicable.</li><li>Physician certification and recertification.</li><li>MDS/RAI accuracy and iQIES transmission.</li><li>PDPM/HIPPS payment classification.</li><li>Consolidated billing review for outside services.</li><li>Correct professional claim POS 31 versus POS 32.</li></ul></details><details><summary>PDPM/MDS payment logic</summary><p>PDPM classifies SNF Part A claims using MDS-derived components across PT, OT, SLP, NTA, and nursing categories. Diagnosis mapping, MDS coding, and documentation must reconcile before claim release.</p></details></section>
-
-          <section id="codes" class="section searchable"><span class="tag">Coding architecture</span><h2>Common CPT, HCPCS, revenue codes, TOB, POS, modifiers</h2><table><tr><th>Domain</th><th>Codes / indicators</th><th>Use</th></tr><tr><td>Hospice bill types</td><td>81X, 82X, 8xA, 8xB, 8xC</td><td>Hospice claims, NOE, termination/revocation, transfer/change</td></tr><tr><td>Hospice revenue codes</td><td>0651, 0652, 0655, 0656, 0657; 042x, 043x, 044x, 055x, 056x, 0569, 057x</td><td>Levels of care and visit/discipline reporting</td></tr><tr><td>Hospice HCPCS</td><td>Q5001-Q5010; G0299, G0300, G0151/G0157, G0152/G0158, G0153, G0155, G0156</td><td>Site-of-service and discipline/visit reporting</td></tr><tr><td>Hospice modifiers / condition codes</td><td>GV, GW, PM, KX; condition code 07; occurrence span code 77</td><td>Relatedness, attending physician, post-mortem visits, late NOE exception, provider liability</td></tr><tr><td>SNF bill types</td><td>21x, 22x, 23x</td><td>SNF Part A, SNF Part B, outpatient/non-certified context</td></tr><tr><td>SNF / nursing POS</td><td>31, 32, 33</td><td>Skilled nursing facility, nursing facility, custodial care facility</td></tr><tr><td>Nursing facility CPT</td><td>99304-99310, 99315-99316, 99318, 99497-99498</td><td>NF/SNF physician or NPP E/M, discharge, annual assessment, advance care planning</td></tr><tr><td>SNF payment</td><td>PDPM/HIPPS from MDS/RAI</td><td>SNF Part A PPS payment classification</td></tr></table><details><summary>High-risk billing scenarios to build into rules engine</summary><table><tr><th>Scenario</th><th>Correct logic</th><th>Failure risk</th></tr><tr><td>Hospice routine home care at residence</td><td>0651 with Q5001 and visit details</td><td>Wrong site HCPCS or missing segments</td></tr><tr><td>Hospice in nursing home</td><td>0651 with Q5003 or Q5004 based on setting</td><td>Counting facility staff as hospice visits</td></tr><tr><td>Continuous home care</td><td>0652 with at least 8 hours of primarily nursing crisis care in 24 hours</td><td>Billing routine care as CHC</td></tr><tr><td>Unrelated outside service during hospice</td><td>GW on professional claim or condition code 07 on institutional claim</td><td>Provider-liability denial</td></tr><tr><td>SNF Part A stay with outside ancillary service</td><td>SNF bills bundled services unless excluded</td><td>Duplicate billing / consolidated billing violation</td></tr></table></details></section>
-
-          <section id="workflow" class="section searchable"><span class="tag">Workflow</span><h2>End-to-end RCM workflow</h2><div class="flow"><div class="step"><strong>1. Intake</strong>Referral/admission, demographics, payer, authorizations.</div><div class="step"><strong>2. Eligibility / MSP</strong>Medicare, secondary payer, payer order, COB validation.</div><div class="step"><strong>3. Documentation</strong>Election/certification or SNF coverage/MDS readiness.</div><div class="step"><strong>4. Coding</strong>Diagnosis, revenue code, HCPCS, TOB, POS, modifiers.</div><div class="step"><strong>5. Prebill QA</strong>Second review on high-risk claims and compliance holds.</div><div class="step"><strong>6. Submission</strong>837I/837P, clearinghouse edits, payer acceptance.</div><div class="step"><strong>7. Cash / AR</strong>ERA posting, underpayment review, credit balances, AR workqueues.</div><div class="step"><strong>8. Denials / appeals</strong>Root-cause, evidence packet, redetermination/reconsideration deadlines.</div></div><details><summary>Appeals framework</summary><p>Medicare fee-for-service appeals generally follow five levels: MAC redetermination, QIC reconsideration, ALJ hearing, Medicare Appeals Council, and Federal district court. Standard clocks include 120 days for redetermination, 180 days for reconsideration, and generally 60 days for later levels. Missing documentation denials may be salvageable; classic untimely filing is usually a dead-end loss.</p></details></section>
-
-          <section id="kpis" class="section searchable"><span class="tag">Benchmarks</span><h2>KPI scorecard and operating targets</h2><p>These are management targets, not official CMS national averages. Use them as startup operating benchmarks and adjust by payer mix, client maturity, and state policy variation.</p><table><tr><th>KPI</th><th>Suggested target</th><th>Purpose</th></tr><tr><td>Clean-claim rate</td><td>≥95%</td><td>Front-end and edit discipline</td></tr><tr><td>Initial Medicare FFS denial rate</td><td>&lt;5%</td><td>Rules-engine quality</td></tr><tr><td>Overall denial rate</td><td>&lt;8%</td><td>Mixed-payer control</td></tr><tr><td>Net days in A/R</td><td>&lt;45 days</td><td>Cash velocity</td></tr><tr><td>Days to bill</td><td>3-5 business days</td><td>Billing-cycle discipline</td></tr><tr><td>Medicare clean payment</td><td>&lt;20 days</td><td>Payer/remit efficiency</td></tr><tr><td>A/R over 90 days</td><td>&lt;15%</td><td>Aging leakage control</td></tr><tr><td>Net collection rate</td><td>≥97%</td><td>Recoverability after contractuals</td></tr><tr><td>Appeal overturn rate</td><td>≥50% on appealable denials</td><td>Denial recovery effectiveness</td></tr><tr><td>Late NOE / late certification losses</td><td>0 tolerance</td><td>Preventable provider-liability loss</td></tr></table></section>
-
-          <section id="software" class="section searchable"><span class="tag">Software</span><h2>EHR, EMR, PMS, RCM and billing software landscape</h2><div class="grid"><div class="card"><h3>Hospice / home-based platforms</h3><p>MatrixCare Hospice, Axxess Hospice, KanTime Hospice, WellSky Hospice / Consolo, Alora Hospice Software.</p></div><div class="card"><h3>SNF / LTC platforms</h3><p>PointClickCare SNF, MatrixCare Skilled Nursing, WellSky Long-Term Care.</p></div><div class="card"><h3>RCM service options</h3><p>MatrixCare / HEALTHCAREfirst RCM, WellSky Revenue Cycle Services, Axxess revenue cycle offerings, Richter Healthcare Consultants.</p></div><div class="card"><h3>Selection requirements</h3><p>837I/837P, ERA posting, role-based access, audit trails, document management, Medicare edits, MDS/PDPM support, hospice Q500x/NOE logic, dashboards.</p></div></div><p>Public pricing is limited; most post-acute platforms require custom quotes and implementation SOW review.</p></section>
-
-          <section id="risks" class="section searchable warn"><span class="tag">Compliance</span><h2>Highest-risk audit and compliance areas</h2><div class="grid"><div class="card"><h3>Hospice risks</h3><ul><li>Defective election statements.</li><li>Incomplete or boilerplate certifications.</li><li>Weak support for terminal prognosis.</li><li>Missed face-to-face requirement.</li><li>Unsupported CHC, GIP, or respite levels.</li><li>Missing GV/GW/condition code 07.</li><li>Principal diagnosis integrity issues.</li></ul></div><div class="card"><h3>SNF / nursing facility risks</h3><ul><li>Unsupported skilled level of care.</li><li>Certification failures.</li><li>Duplicate billing.</li><li>Consolidated billing mistakes.</li><li>MDS/PDPM mismatch.</li><li>Insufficient documentation.</li><li>False or inaccurate cost/billing reports.</li></ul></div></div><p>Anti-kickback and vendor-arrangement risk should be reviewed by U.S. healthcare counsel, especially where compensation, referrals, hospice arrangements, or percentage-based fee structures are involved.</p></section>
-
-          <section id="staffing" class="section searchable"><span class="tag">Operating model</span><h2>Recommended pod-based service model</h2><table><tr><th>Pod / role</th><th>Core responsibility</th><th>Early metric</th></tr><tr><td>Intake / eligibility</td><td>MSP, payer setup, MBI, authorizations, attending capture</td><td>Zero unresolved eligibility exceptions before billing</td></tr><tr><td>Hospice billing</td><td>NOE/NOTR, Q500x, level-of-care claims, GV/GW/07</td><td>Zero late-NOE days</td></tr><tr><td>SNF Medicare A</td><td>Coverage review, MDS/PDPM, consolidated billing</td><td>Zero unsupported Part A releases</td></tr><tr><td>SNF Part B / professional</td><td>POS, E/M, excluded services, crossovers</td><td>Clean claim ≥95%</td></tr><tr><td>Cash / remit</td><td>ERA, offsets, takebacks, reconciliations</td><td>Same-day ERA posting</td></tr><tr><td>Denials / appeals</td><td>ADR, appeals, root-cause, payer follow-up</td><td>48-hour first touch</td></tr><tr><td>Compliance / QA</td><td>Audit calendar, policy updates, training, CAPA</td><td>Monthly audit and CAPA closure</td></tr></table><p>Best market position: outsourced transactional execution plus consultative QA, compliance, KPI, and workflow oversight.</p></section>
-
-          <section id="roadmap" class="section searchable"><span class="tag">Implementation</span><h2>Practical launch roadmap</h2><div class="flow"><div class="step"><strong>Phase 1</strong>Service catalog, scope design, rule library, SOPs, contract/legal review.</div><div class="step"><strong>Phase 2</strong>Technology selection, clearinghouse/EDI, ERA setup, portal/ticketing, dashboards.</div><div class="step"><strong>Phase 3</strong>Hire pod leads, QA/compliance lead, train on CMS manuals and payer edits.</div><div class="step"><strong>Phase 4</strong>Pilot Medicare hospice billing only.</div><div class="step"><strong>Phase 5</strong>Add SNF Medicare A/PDPM and Part B/professional support.</div><div class="step"><strong>Phase 6</strong>Add Medicare Advantage and commercial post-acute payer rules.</div><div class="step"><strong>Phase 7</strong>Add Medicaid LTC room-and-board by state.</div><div class="step"><strong>Phase 8</strong>Monthly audit, CAPA, scorecards, client business reviews.</div></div><details><summary>Limitations and state-specific caution</summary><p>This guide is national in scope. Medicaid nursing facility rates, patient-liability methodology, bed-hold rules, crossover rules, EVV rules, and state hospice/licensure details must be built state by state.</p></details></section>
-
-          <section id="references" class="section searchable"><span class="tag">Source families</span><h2>Recommended source families for deeper verification</h2><p>For production billing policies, payer-specific SOPs, or client-facing compliance materials, verify details against current official sources before implementation.</p><ul><li>CMS Medicare Claims Processing Manual, especially hospice, SNF, institutional, and professional claim chapters.</li><li>CMS Medicare Benefit Policy Manual for hospice and SNF coverage rules.</li><li>42 CFR Part 418 for hospice and 42 CFR Part 483 for SNF/nursing facility operations.</li><li>Medicare.gov beneficiary coverage references for hospice, SNF, and long-term care basics.</li><li>OIG compliance guidance, audit reports, and nursing facility / hospice risk materials.</li><li>Medicare Administrative Contractor guidance and payer-specific bulletins.</li><li>Current CPT, HCPCS, ICD-10-CM, revenue code, condition code, occurrence code, and POS references.</li></ul></section>
-
-                    <section id="publication-standards" class="section searchable note"><span class="tag">Publication standards</span><h2>International indexing and impact standards framework</h2><p>This section defines manuscript-readiness targets and quality criteria. It does not claim current indexation, accreditation, or guaranteed journal acceptance.</p><h3>1) International indexing & impact standards</h3><ul><li>Target indexing in core collections: SCIE, SSCI, or AHCI (Web of Science) based on discipline.</li><li>Track measurable impact status through Clarivate Journal Citation Indicator (JCI) and/or Impact Factor (IF) where applicable.</li><li>Apply a COPE-aligned ethics framework for plagiarism screening, data integrity review, and correction/retraction governance.</li></ul><h3>2) Editorial and diversity benchmarks</h3><ul><li>Minimum 25% international authorship per volume to support global relevance.</li><li>Conflict-of-interest rule: editors, co-editors, and editorial-board members do not publish their own research in the same journal they govern.</li><li>Institutional concentration cap: no more than 20% same-institution publications per issue.</li></ul><h3>3) Volume and output controls</h3><ul><li>Issue viability floor: at least 5 research articles per issue.</li><li>Author contribution cap: one article per author per issue across principal, corresponding, and co-author roles.</li></ul><h3>4) Strategic academic outcomes</h3><ul><li>Can support terminal benchmark needs for PhD graduation pathways where publication evidence is mandatory.</li><li>Supports senior faculty appointment, tenure evaluation, and promotion pathways.</li><li>Can support eligibility review for approved research-supervisor status in institutions using indexed-publication metrics.</li></ul></section>
-
-          <section id="selected-citations" class="section searchable note"><span class="tag">Citations</span><h2>Selected external citations</h2><ul><li>CMS. <em>Medicare Claims Processing Manual (Hospice and SNF chapters).</em> https://www.cms.gov/medicare/regulations-guidance/manuals</li><li>CMS. <em>Medicare Benefit Policy Manual (Hospice and SNF policy foundations).</em> https://www.cms.gov/medicare/regulations-guidance/manuals</li><li>CMS. <em>Medicare Coverage Database (NCD/LCD and Billing/Coding Articles).</em> https://www.cms.gov/medicare-coverage-database/search.aspx</li><li>Taylor ML, Thomas EE, Snoswell CL, et al. <em>Economic Evaluations of Remote Patient Monitoring for Chronic Disease: A Systematic Review.</em> Value Health. 2022. DOI: <a href="https://doi.org/10.1016/j.jval.2021.12.001">10.1016/j.jval.2021.12.001</a></li><li>Vegesna A, Tran M, Angelaccio M, Arcona S. <em>Remote Patient Monitoring via Non-Invasive Digital Technologies: A Systematic Review.</em> Telemed J E Health. 2017;23(1):3-17. DOI: <a href="https://doi.org/10.1089/tmj.2016.0051">10.1089/tmj.2016.0051</a></li><li>de Farias FAC, Dagostini CM, Bicca YA, Falavigna VF, Falavigna A. <em>Remote Patient Monitoring: A Systematic Review.</em> Telemed J E Health. 2020;26(5):576-583. DOI: <a href="https://doi.org/10.1089/tmj.2019.0066">10.1089/tmj.2019.0066</a></li></ul></section><section id="faq" class="section searchable"><span class="tag">FAQ</span><h2>Frequently asked questions</h2><details open><summary>Is hospice billing the same as home health billing?</summary><p>No. Hospice has its own election, certification, terminal prognosis, level-of-care, NOE, and relatedness rules. Home health has different certification, episode, OASIS, and payment mechanics.</p></details><details><summary>Is nursing home billing the same as SNF billing?</summary><p>No. SNF usually refers to skilled Medicare-covered care, while nursing home can also include custodial long-term care that is often Medicaid or private-pay driven.</p></details><details><summary>What is the biggest hospice billing risk?</summary><p>The biggest preventable risks are weak election/certification documentation, late NOE or late certification, unsupported level of care, poor terminal prognosis support, and incorrect relatedness coding.</p></details><details><summary>What is the biggest SNF billing risk?</summary><p>The biggest risks include unsupported skilled coverage, MDS/PDPM mismatch, physician certification issues, consolidated billing mistakes, duplicate billing, and poor documentation.</p></details><details><summary>Can this guide replace legal or payer-specific billing advice?</summary><p>No. It is a practical research guide. Final billing policies should be verified against current CMS, MAC, payer, state Medicaid, and legal/compliance guidance.</p></details></section>
-        </div>
-      </div>
-    </article>
-  </main>
-  <a href="#" class="quick-jump" aria-label="Back to top">↑</a>
-  <footer class="foot"><div class="wrap">© 2026 Aftab Shaukat. Public research guide for post-acute RCM education and operational planning. Last updated: May 27, 2026.<br /><span class="small">Code-set notice: CPT copyright American Medical Association (AMA). HCPCS Level II maintained by CMS (D-codes by ADA). Validate all billing rules against current CMS/MAC/payer guidance before production use.</span></div></footer>
-  <script>
-    const toc=document.getElementById('toc'); const tocShell=document.getElementById('tocShell'); const researchLayout=document.getElementById('researchLayout'); const tocState=document.getElementById('tocState');
-    function copyPageUrl(){navigator.clipboard.writeText(location.href).then(()=>alert('Page URL copied.'))}
-    function toggleToc(){const mobile=window.matchMedia('(max-width:940px)').matches;if(mobile){toc.classList.toggle('open');tocState.innerText=toc.classList.contains('open')?'Hide':'Show'}else{tocShell.classList.toggle('collapsed');researchLayout.classList.toggle('sidebar-collapsed');tocState.innerText=tocShell.classList.contains('collapsed')?'Menu':'Hide'}}
-    function expandAll(){document.querySelectorAll('details').forEach(d=>d.open=true)}
-    function collapseAll(){document.querySelectorAll('details').forEach(d=>d.open=false)}
-    function clearSearch(){document.getElementById('search').value='';filterSections()}
-    function filterSections(){const q=document.getElementById('search').value.trim().toLowerCase();document.querySelectorAll('.searchable').forEach(s=>{s.classList.toggle('hidden',q && !s.innerText.toLowerCase().includes(q))})}
-    document.querySelectorAll('.toc a').forEach(a=>a.addEventListener('click',()=>{if(window.matchMedia('(max-width:940px)').matches){toc.classList.remove('open');tocState.innerText='Show'}}));
-  </script>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="/" aria-label="Aftab Shaukat, home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x=".75" y=".75" width="30.5" height="30.5" rx="7" fill="#111318" stroke="#3F3F46" stroke-width="1.5"/><path d="M6.6 22 11.4 10h1.9L18 22M8.5 18h7.6" fill="none" stroke="#F4F4F5" stroke-width="2.1"/><path d="M25.4 12.2c-.8-1.4-2-2-3.4-2-1.8 0-3 .9-3 2.5 0 3.8 6.7 2 6.7 6 0 1.9-1.4 3.1-3.5 3.1-1.7 0-3-.8-3.7-2.3" fill="none" stroke="#10B981" stroke-width="2.1"/></svg><span>AFTAB SHAUKAT</span><span class="on" aria-hidden="true">LIVE</span></a>
+<nav class="nav" id="nav" aria-label="Main"><a href="/work.html">Ventures</a><a href="/#lab">R&amp;D Lab</a><a href="/services.html">Architecture</a><a href="/about.html">About</a><a href="/resume.html">Resume</a><a class="only-menu" href="/contact.html">Contact</a></nav>
+<div class="tools">
+<button class="icon-btn" type="button" data-theme-toggle aria-label="Use light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.500v17a8.5 8.5 0 0 0 0-17Z" fill="currentColor"/></svg></button>
+<a class="btn solid sm" href="/contact.html">Briefing / Contact</a>
+<button class="icon-btn menu" type="button" data-menu aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7.500h16M4 16.500h16"/></svg></button>
+</div></div></header>
+<main id="main">
+<section class="page-hero"><div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Hospice and nursing home billing</span></nav><h1>Hospice and nursing home billing: who pays, what fails, who acts</h1><p class="lead">A working reference for U.S. post-acute revenue cycle teams. It covers Medicare hospice, skilled nursing and custodial care, and the controls that keep them apart.</p><div class="byline"><img src="/assets/images/aftab-shaukat-portrait.webp" width="52" height="52" alt="Muhammad Aftab Shaukat" loading="lazy"><div>By <a href="/about.html" rel="author">Muhammad Aftab Shaukat</a>, Founder of ROOT<br>Published May 26, 2026. Revised January 1, 2027</div></div><div class="row no-print"><button class="btn" type="button" data-print>Print or save as PDF</button></div></div></section>
+<div class="wrap doc"><aside class="toc" aria-label="On this page"><strong>On this page</strong><a href="#decide">Who should be billed</a><a href="#workqueue">Denial workqueue</a><a href="#trace">Traceability walkthrough</a><a href="#models">Three billing models</a><a href="#hospice">Hospice controls</a><a href="#snf">SNF controls</a><a href="#codes">Codes and indicators</a><a href="#workflow">Workflow</a><a href="#kpis">Management targets</a><a href="#team">Team and systems</a><a href="#risks">Audit risks</a><a href="#sources">Sources</a><a href="#faq">Questions</a></aside><article class="prose">
+<div class="callout"><p><strong>Educational guide.</strong> It is not legal or billing advice. Confirm every rule against current CMS, MAC, payer and state Medicaid policy before use.</p></div>
+<section id="decide"><h2>Who should be billed</h2><p>Most post-acute denials start with one wrong assumption about who is responsible for payment. Answer that before coding the claim.</p>
+<div class="tbl" tabindex="0" role="region" aria-label="Responsible payer decision table"><table><caption>Responsible payer decision table</caption><thead><tr><th scope="col">Patient status</th><th scope="col">Service</th><th scope="col">Bill</th><th scope="col">Key indicator</th></tr></thead><tbody><tr><th scope="row">Hospice elected</th><td>Related to the terminal illness</td><td>The hospice, which is paid per diem</td><td>Contract between the provider and the hospice</td></tr><tr><th scope="row">Hospice elected</th><td>Unrelated to the terminal illness</td><td>Medicare fee-for-service</td><td>GW on professional claims, condition code 07 on institutional claims</td></tr><tr><th scope="row">Hospice elected</th><td>Attending physician not employed or paid by the hospice</td><td>Medicare Part B</td><td>GV modifier</td></tr><tr><th scope="row">Covered SNF Part A stay</th><td>Service inside consolidated billing</td><td>The SNF, which bills Medicare</td><td>Type of bill 21x</td></tr><tr><th scope="row">Covered SNF Part A stay</th><td>Excluded service, such as most physician professional services</td><td>Medicare Part B, by the provider</td><td>Place of service 31</td></tr><tr><th scope="row">SNF resident, no Part A coverage</th><td>Covered ancillary services</td><td>Medicare Part B</td><td>Type of bill 22x</td></tr><tr><th scope="row">Custodial resident</th><td>Room and board</td><td>Medicaid or private payment</td><td>State rules. Place of service 32 on professional claims</td></tr></tbody></table></div></section>
+<section id="workqueue"><h2>Denial workqueue</h2><p>A denial code describes the payer’s reason. The workqueue has to add the likely origin, the first owner and the evidence, or the claim will circle.</p>
+<div class="tbl" tabindex="0" role="region" aria-label="First response by denial signal"><table><caption>First response by denial signal</caption><thead><tr><th scope="col">Signal</th><th scope="col">Likely origin</th><th scope="col">First owner</th><th scope="col">Evidence to pull</th><th scope="col">Next action</th></tr></thead><tbody><tr><th scope="row">B9: enrolled in hospice</th><td>Hospice status missed at eligibility</td><td>Eligibility</td><td>Election dates, diagnosis, relatedness decision</td><td>Bill the hospice, or correct with GW or condition code 07 if unrelated</td></tr><tr><th scope="row">CO-190: included in the SNF stay</th><td>Consolidated billing missed</td><td>SNF billing</td><td>Stay dates, service code, exclusion list</td><td>Bill the SNF, or show that the service is excluded</td></tr><tr><th scope="row">CO-50: not medically necessary</th><td>Level of care not supported</td><td>Clinical QA</td><td>Certification, plan of care, visit notes</td><td>Appeal with records, or correct the level of care</td></tr><tr><th scope="row">CO-16: information missing</th><td>Claim build error</td><td>Billing</td><td>Remark codes, claim edit history</td><td>Correct and resubmit. Link it to the original claim</td></tr><tr><th scope="row">CO-97: included in another service</th><td>Duplicate or bundled line</td><td>Coding</td><td>Same-day claims, modifiers</td><td>Correct the line, or write off with a reason</td></tr><tr><th scope="row">CO-29: filed late</th><td>Hold or hand-off without a deadline</td><td>Billing lead</td><td>Submission and acceptance reports</td><td>Check for a filing exception. Then fix the hold that caused it</td></tr></tbody></table></div></section>
+<section id="trace"><h2>Traceability walkthrough</h2><p>This fictional case follows one claim from denial to resolution. Each step records who acted and what proved the decision.</p>
+<ol class="flow"><li><strong>Denial arrives</strong><span>An outside lab claim returns B9. The remittance is attached to the original claim record.</span></li><li><strong>Status is checked</strong><span>Eligibility confirms that the hospice election began four days before the service.</span></li><li><strong>Relatedness is decided</strong><span>The hospice states in writing that the test is unrelated. A named clinician and the date are recorded.</span></li><li><strong>Claim is corrected</strong><span>Billing adds the GW modifier and links the new claim to the first one.</span></li><li><strong>Cause is fixed</strong><span>Intake adds a hospice check before any outside order is billed.</span></li></ol>
+<p>If the claim returns again, the next person sees the whole history and starts from step four, not from zero.</p></section>
+<section id="models"><h2>Three billing models that must not be mixed</h2><div class="tbl" tabindex="0" role="region" aria-label="Models compared"><table><caption>Models compared</caption><thead><tr><th scope="col">Model</th><th scope="col">How it pays</th><th scope="col">Main exposure</th></tr></thead><tbody><tr><th scope="row">Medicare hospice</th><td>Part A per diem by level of care, tied to election and certification</td><td>Documentation, election timing and relatedness</td></tr><tr><th scope="row">Medicare SNF skilled care</th><td>Prospective payment using PDPM and MDS data</td><td>Coverage, coding and consolidated billing</td></tr><tr><th scope="row">Custodial nursing facility care</th><td>Often Medicaid or private payment, set by state</td><td>State policy and patient liability</td></tr></tbody></table></div><p>A team new to this work should stabilize one Medicare model first. State Medicaid long-term care needs its own rule library.</p></section>
+<section id="hospice"><h2>Hospice controls</h2><p>The core federal sources are 42 CFR Part 418, Medicare Benefit Policy Manual Chapter 9 and Medicare Claims Processing Manual Chapter 11. Payment uses four levels: routine home care, continuous home care, inpatient respite and general inpatient care.</p>
+<div class="tbl" tabindex="0" role="region" aria-label="Timing controls"><table><caption>Timing controls</caption><thead><tr><th scope="col">Event</th><th scope="col">Limit</th></tr></thead><tbody><tr><th scope="row">Notice of Election submitted and accepted</th><td>Within 5 calendar days of the hospice admission date</td></tr><tr><th scope="row">Oral or written certification, first period</th><td>Within 2 calendar days after care starts</td></tr><tr><th scope="row">Initial nursing assessment</th><td>Within 48 hours of the election</td></tr><tr><th scope="row">Comprehensive assessment</th><td>Within 5 calendar days of the election</td></tr><tr><th scope="row">Interdisciplinary plan-of-care review</th><td>At least every 15 days</td></tr><tr><th scope="row">Face-to-face encounter</th><td>Before the third benefit period and each one after</td></tr></tbody></table></div>
+<details class="q"><summary>Claim controls to check before release</summary><div><ul class="list"><li>Valid election statement and addendum rights</li><li>Prognosis of six months or less, with a patient-specific narrative</li><li>Notice of Election, termination and transfer transactions</li><li>Level of care matched to documentation</li><li>Site-of-service code Q5001 to Q5010</li><li>Related and unrelated service logic</li><li>Provider-liability days after a late notice</li><li>A specific principal diagnosis when one is known</li></ul></div></details></section>
+<section id="snf"><h2>SNF controls</h2><p>Keep Medicare skilled care apart from custodial care from the first day. PDPM classifies Part A stays across physical therapy, occupational therapy, speech-language pathology, non-therapy ancillary and nursing components. The diagnosis, MDS and record must agree before release.</p><ul class="list"><li>A documented skilled need and coverage basis</li><li>The three-day prior hospital stay, where it applies</li><li>Physician certification and recertification</li><li>MDS accuracy and transmission</li><li>HIPPS code matched to the assessment</li><li>Consolidated billing review for outside services</li><li>Place of service 31 or 32 on professional claims</li></ul></section>
+<section id="codes"><h2>Codes and indicators</h2><div class="tbl" tabindex="0" role="region" aria-label="Common post-acute billing indicators"><table><caption>Common post-acute billing indicators</caption><thead><tr><th scope="col">Area</th><th scope="col">Codes</th><th scope="col">Use</th></tr></thead><tbody><tr><th scope="row">Hospice bill types</th><td>81x, 82x; frequency codes A to D for notices</td><td>Claims, election notices and changes</td></tr><tr><th scope="row">Hospice revenue codes</th><td>0651, 0652, 0655, 0656, 0657</td><td>Levels of care and physician services</td></tr><tr><th scope="row">Hospice visits</th><td>G0299, G0300, G0151 to G0153, G0155 to G0158</td><td>Visit reporting by discipline</td></tr><tr><th scope="row">Hospice modifiers</th><td>GV, GW, PM, KX</td><td>Attending physician, unrelated service, post-mortem visit, late notice exception</td></tr><tr><th scope="row">Claim-level codes</th><td>Condition code 07, occurrence span code 77</td><td>Unrelated condition, provider-liability days</td></tr><tr><th scope="row">SNF bill types</th><td>21x, 22x, 23x</td><td>Part A inpatient, Part B inpatient, outpatient</td></tr><tr><th scope="row">Places of service</th><td>31, 32, 33</td><td>Skilled nursing, nursing facility, custodial care</td></tr><tr><th scope="row">Nursing facility visits</th><td>99304 to 99310, 99315, 99316</td><td>Physician and practitioner visits and discharge</td></tr><tr><th scope="row">Advance care planning</th><td>99497, 99498</td><td>When the time and content are documented</td></tr></tbody></table></div><p>CPT 99318 appeared in an earlier version of this guide. It was deleted on January 1, 2023, so it has been removed.</p>
+<div class="tbl" tabindex="0" role="region" aria-label="High-risk scenarios for a rules engine"><table><caption>High-risk scenarios for a rules engine</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Correct logic</th><th scope="col">If missed</th></tr></thead><tbody><tr><th scope="row">Routine home care at home</th><td>0651 with Q5001 and visit detail</td><td>Wrong site or incomplete claim</td></tr><tr><th scope="row">Hospice care in a facility</th><td>0651 with Q5003 or Q5004, depending on the setting</td><td>Wrong site, or facility staff counted as hospice visits</td></tr><tr><th scope="row">Continuous home care</th><td>0652 with at least 8 hours of mainly nursing crisis care in 24 hours</td><td>Routine care billed at a crisis rate</td></tr><tr><th scope="row">Outside service during a Part A stay</th><td>The SNF bills it unless it is excluded</td><td>Duplicate or unbundled billing</td></tr></tbody></table></div></section>
+<section id="workflow"><h2>Workflow</h2><ol class="flow"><li><strong>Intake</strong><span>Referral, demographics, payer and authorization.</span></li><li><strong>Eligibility</strong><span>Medicare, secondary payer, hospice election and payer order.</span></li><li><strong>Documentation</strong><span>Election and certification, or SNF coverage and MDS readiness.</span></li><li><strong>Coding</strong><span>Diagnosis, revenue code, HCPCS, bill type, place of service and modifiers.</span></li><li><strong>Pre-bill review</strong><span>A second check on high-risk claims, with a hold reason.</span></li><li><strong>Submission</strong><span>837I or 837P, clearinghouse edits and payer acceptance.</span></li><li><strong>Payment and A/R</strong><span>Remittance posting, underpayment review and credit balances.</span></li><li><strong>Denials and appeals</strong><span>Cause, evidence, deadline and owner.</span></li></ol>
+<div class="callout info"><p><strong>Medicare appeals have five levels:</strong> redetermination, reconsideration, administrative law judge hearing, Medicare Appeals Council and federal district court. The usual limits are 120 days for the first level, 180 days for the second and 60 days for later ones.</p></div></section>
+<section id="kpis"><h2>Management targets</h2><p>These are planning targets and not CMS averages. Adjust them to the payer mix and the maturity of the team.</p><div class="tbl" tabindex="0" role="region" aria-label="Starting scorecard"><table><caption>Starting scorecard</caption><thead><tr><th scope="col">Measure</th><th scope="col">Target</th><th scope="col">What it controls</th></tr></thead><tbody><tr><th scope="row">Clean claim rate</th><td>95% or higher</td><td>Front-end and edit discipline</td></tr><tr><th scope="row">First-pass Medicare denial rate</th><td>Below 5%</td><td>Rule quality</td></tr><tr><th scope="row">Overall denial rate</th><td>Below 8%</td><td>Mixed-payer control</td></tr><tr><th scope="row">Net days in A/R</th><td>Below 45</td><td>Cash speed</td></tr><tr><th scope="row">Days to bill</th><td>3 to 5 business days</td><td>Billing rhythm</td></tr><tr><th scope="row">A/R over 90 days</th><td>Below 15%</td><td>Aging</td></tr><tr><th scope="row">Net collection rate</th><td>97% or higher</td><td>Recovery after contractual adjustments</td></tr><tr><th scope="row">Appeals overturned</th><td>50% or higher of appealable denials</td><td>Recovery quality</td></tr><tr><th scope="row">Losses from late notice or certification</th><td>Zero</td><td>Preventable liability</td></tr></tbody></table></div></section>
+<section id="team"><h2>Team and systems</h2><div class="tbl" tabindex="0" role="region" aria-label="Roles that need a clear owner"><table><caption>Roles that need a clear owner</caption><thead><tr><th scope="col">Role</th><th scope="col">Responsible for</th><th scope="col">First measure</th></tr></thead><tbody><tr><th scope="row">Intake and eligibility</th><td>Payer setup, election status, authorization</td><td>No open eligibility exception at billing</td></tr><tr><th scope="row">Hospice billing</th><td>Notices, levels of care, GV, GW and 07</td><td>No late-notice days</td></tr><tr><th scope="row">SNF Part A</th><td>Coverage, MDS and PDPM, consolidated billing</td><td>No unsupported Part A claims released</td></tr><tr><th scope="row">Part B and professional</th><td>Place of service, visits, exclusions</td><td>Clean claim rate</td></tr><tr><th scope="row">Payment posting</th><td>Remittances, offsets and reconciliation</td><td>Same-day posting</td></tr><tr><th scope="row">Denials and appeals</th><td>Evidence, deadlines and cause</td><td>First touch within 48 hours</td></tr><tr><th scope="row">Compliance and QA</th><td>Audits, policy updates and training</td><td>Corrective actions closed</td></tr></tbody></table></div>
+<p>Platforms in this market include PointClickCare, MatrixCare, WellSky, Axxess, KanTime and Alora. Ask each vendor to show 837 and remittance support, audit trails, role-based access, Medicare edits, notice tracking and MDS support on real workflows.</p>
+<details class="q"><summary>Sequence for starting a post-acute billing service</summary><div><ul class="list"><li>Define services, rule library, procedures and contract review</li><li>Select technology and set up clearinghouse and remittance connections</li><li>Name team leads and a compliance owner</li><li>Pilot one Medicare model</li><li>Add the second Medicare model and professional billing</li><li>Add Medicare Advantage and commercial payers</li><li>Add Medicaid long-term care one state at a time</li><li>Run monthly audits and scorecards</li></ul></div></details></section>
+<section id="risks"><h2>Audit risks</h2><div class="two"><div><h3>Hospice</h3><ul class="list"><li>Defective election statements</li><li>Generic certification text</li><li>Weak support for prognosis</li><li>Missed face-to-face encounter</li><li>Unsupported continuous, inpatient or respite care</li><li>Missing GV, GW or condition code 07</li></ul></div><div><h3>Skilled nursing</h3><ul class="list"><li>Unsupported skilled level of care</li><li>Missing certification</li><li>Duplicate billing</li><li>Consolidated billing errors</li><li>MDS and PDPM mismatch</li><li>Inaccurate cost or billing reports</li></ul></div></div><p style="margin-top:20px">Have U.S. healthcare counsel review referral, hospice and percentage-based fee arrangements for anti-kickback risk.</p></section>
+<section id="sources"><h2>Sources</h2><ul class="list"><li><a class="link" href="https://www.cms.gov/medicare/regulations-guidance/manuals">CMS Medicare manuals</a>: Claims Processing and Benefit Policy</li><li><a class="link" href="https://www.cms.gov/medicare-coverage-database/search.aspx">Medicare Coverage Database</a>: NCDs, LCDs and billing articles</li><li>42 CFR Part 418 (hospice) and Part 483 (long-term care facilities)</li><li><a class="link" href="https://www.hhs.gov/guidance/sites/default/files/hhs-guidance-documents/MM13064.pdf">CMS MM13064</a>: deletion of CPT 99318</li><li>HHS Office of Inspector General compliance guidance</li><li>MAC and payer bulletins for your jurisdiction</li></ul><p class="note">CPT is copyright American Medical Association. HCPCS Level II is maintained by CMS.</p></section>
+<section id="faq"><h2>Questions</h2><div class="faq"><details class="q"><summary>Is hospice billing the same as home health billing?</summary><p>No. Hospice has its own election, certification, prognosis, level-of-care, Notice of Election and relatedness rules. Home health has different certification, assessment and payment mechanics.</p></details><details class="q"><summary>Is nursing home billing the same as SNF billing?</summary><p>No. SNF usually refers to skilled, Medicare-covered care. A nursing home can also provide custodial long-term care, which is often paid by Medicaid or privately.</p></details><details class="q"><summary>Does Medicare cover custodial nursing home care?</summary><p>Medicare generally does not cover long-term custodial room and board. Medicaid or private payment often does, and Medicaid rules differ by state.</p></details><details class="q"><summary>What is the biggest hospice billing risk?</summary><p>The biggest preventable risks are weak election or certification documents, a late Notice of Election, an unsupported level of care and incorrect relatedness coding.</p></details><details class="q"><summary>What is the biggest SNF billing risk?</summary><p>Unsupported skilled coverage, a mismatch between the MDS and the PDPM claim, missing certification, consolidated billing errors and duplicate billing.</p></details></div><div class="row"><a class="btn solid" href="/contact.html?for=enterprise">Discuss a post-acute billing problem</a><a class="btn" href="/remote-monitoring-rcm-architecture.html">Read the remote monitoring brief</a></div></section></article></div>
+</main>
+<footer class="foot"><div class="wrap">
+<div class="foot-grid">
+<div class="about"><a class="brand" href="/" style="color:var(--text)"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x=".75" y=".75" width="30.5" height="30.5" rx="7" fill="#111318" stroke="#3F3F46" stroke-width="1.5"/><path d="M6.6 22 11.4 10h1.9L18 22M8.5 18h7.6" fill="none" stroke="#F4F4F5" stroke-width="2.1"/><path d="M25.4 12.2c-.8-1.4-2-2-3.4-2-1.8 0-3 .9-3 2.5 0 3.8 6.7 2 6.7 6 0 1.9-1.4 3.1-3.5 3.1-1.7 0-3-.8-3.7-2.3" fill="none" stroke="#10B981" stroke-width="2.1"/></svg><span>AFTAB SHAUKAT</span></a>
+<p style="margin-top:16px">Startup builder focused on Healthcare, Operations, Data, and AI. I solve business problems, build systems, and create future-ready products.</p>
+<p style="margin-top:12px">Rawalpindi, Pakistan, working with U.S. healthcare teams.</p></div>
+<nav aria-label="Site"><h2>Site</h2><ul><li><a href="/work.html">Venture index</a></li><li><a href="/services.html">Services</a></li><li><a href="/about.html">About</a></li><li><a href="/resume.html">Resume</a></li><li><a href="/contact.html">Contact</a></li></ul></nav>
+<nav aria-label="Proof pages"><h2>Proof pages</h2><ul><li><a href="/healthcare-rcm-transformation.html">RCM transformation guide</a></li><li><a href="/cleanroom-rcm-proof.html">Clean-room RCM demonstration</a></li><li><a href="/hospice-nursing-home-billing-rcm.html">Hospice and nursing home billing</a></li><li><a href="/remote-monitoring-rcm-architecture.html">Remote monitoring billing</a></li></ul></nav>
+</div>
+<div class="ids"><h2>Official verified profiles</h2><ul><li><a rel="me" href="https://rootrcm.com/en/company#person-aftab">ROOT founder profile</a></li><li><a rel="me" href="https://www.linkedin.com/in/healthcare-rcm-leader/">LinkedIn</a></li><li><a rel="me" href="https://github.com/aashaukatc">GitHub</a></li><li><a rel="me" href="https://orcid.org/0009-0009-0342-9877">ORCID</a></li><li><a rel="me" href="https://x.com/aaaftabshaukat">X @aaaftabshaukat</a></li></ul></div>
+<div class="base"><span>© 2027 Muhammad Aftab Shaukat</span><span>No client or patient information is published here. <a href="/llms.txt">llms.txt</a></span></div>
+</div></footer>
+<script src="/assets/js/app.js" defer></script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
